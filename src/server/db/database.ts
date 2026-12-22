@@ -7,6 +7,8 @@
 
 import Database from 'better-sqlite3';
 
+import { anonymizeUser } from './user-repository';
+
 const SCHEMA_SQL = `
   -- Users: registered accounts
   CREATE TABLE IF NOT EXISTS users (
@@ -152,6 +154,10 @@ export function initDatabase(dbPath: string): Database.Database {
   migrateAddColumn(db, 'users', 'role', "TEXT NOT NULL DEFAULT 'player'");
   migrateAddColumn(db, 'highscores', 'character_class', "TEXT NOT NULL DEFAULT 'soldier'");
   migrateAddColumn(db, 'highscores', 'difficulty', "TEXT NOT NULL DEFAULT 'normal'");
+
+  // Older versions only renamed deleted accounts; finish removing their data and access
+  const anonymized = db.prepare("SELECT id FROM users WHERE password_hash = ''").all() as { id: number }[];
+  for (const { id } of anonymized) anonymizeUser(db, id);
 
   // Indexes for filter queries
   db.exec(`

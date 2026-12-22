@@ -84,6 +84,16 @@ export class EntityManager {
     }
   }
 
+  /** Mark every living entity for destruction. */
+  destroyAll(): void {
+    this.pendingDestroy.length = 0;
+    this.alive.forEach((alive, local) => {
+      if (alive) {
+        this.pendingDestroy.push(packEntityId(this.indexBase + local, this.generations[local] ?? 0));
+      }
+    });
+  }
+
   isAlive(id: EntityId): boolean {
     const local = unpackIndex(id) - this.indexBase;
     const generation = unpackGeneration(id);

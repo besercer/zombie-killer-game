@@ -1,6 +1,7 @@
 import { gameConfig, shopConfig, weaponsConfig } from '@shared/config';
 import { TICK_DURATION } from '@shared/constants';
 import { BarricadeStore } from '@shared/game/components/barricade';
+import { CharacterClassStore } from '@shared/game/components/character-class';
 import { CurrencyStore } from '@shared/game/components/currency';
 import { GrenadeInventoryStore } from '@shared/game/components/grenade';
 import { HazardStore } from '@shared/game/components/hazard';
@@ -444,6 +445,17 @@ describe('ServerGameInstance', () => {
 
       expect(instance.isRunning()).toBe(false);
       expect(instance.playerCount).toBe(0);
+    });
+
+    it('destroy leaves no component rows behind for the next game on the same slice', () => {
+      const entityId = instance.addPlayer('p1', 'Alice');
+      expect(TransformStore.has(entityId)).toBe(true);
+      expect(CharacterClassStore.has(entityId)).toBe(true);
+
+      instance.destroy();
+
+      expect(TransformStore.has(entityId)).toBe(false);
+      expect(CharacterClassStore.has(entityId)).toBe(false);
     });
   });
 

@@ -108,8 +108,29 @@ export function getUserById(db: Database.Database, id: number): User | null {
   return mapRow(row);
 }
 
+/** False for deleted and anonymized accounts (the latter have no password hash). */
+export function isActiveUser(db: Database.Database, userId: number): boolean {
+  return db.prepare(`SELECT 1 FROM users WHERE id = ? AND password_hash != ''`).get(userId) !== undefined;
+}
+
 /**
- * Delete a user and all associated data (sessions, highscores, game_stats).
+ * Remove a user's data and access. Only an anonymous row remains, because feedback
+ * messages reference it. Idempotent.
+ */
+export function anonymizeUser(db: Database.Database, userId: number): void {
+  db.transaction(() => {
+    db.prepare(
+      `UPDATE users SET username = ?, display_name = NULL, password_hash = '', role = 'player' WHERE id = ?`,
+    ).run(`deleted:${String(userId)}`, userId); // ':' cannot be registered, so no collision
+    db.prepare('UPDATE feedback SET nickname = ? WHERE user_id = ?').run(`deleted:${String(userId)}`, userId);
+    for (const table of ['sessions', 'highscores', 'game_stats', 'daily_challenge_progress', 'player_progression']) {
+      db.prepare(`DELETE FROM ${table} WHERE user_id = ?`).run(userId);
+    }
+  })();
+}
+
+/**
+ * Delete a user and all associated data (sessions, highscores, game_stats, feedback).
  * Uses a transaction to ensure atomicity.
  * Returns true if the user was found and deleted.
  */
@@ -118,6 +139,7 @@ export function deleteUser(db: Database.Database, userId: number): boolean {
     // Delete associated data first (highscores + game_stats reference user_id without CASCADE)
     db.prepare('DELETE FROM highscores WHERE user_id = ?').run(userId);
     db.prepare('DELETE FROM game_stats WHERE user_id = ?').run(userId);
+    db.prepare('DELETE FROM feedback WHERE user_id = ?').run(userId);
     // Sessions have ON DELETE CASCADE but delete explicitly for clarity
     db.prepare('DELETE FROM sessions WHERE user_id = ?').run(userId);
     // Delete the user

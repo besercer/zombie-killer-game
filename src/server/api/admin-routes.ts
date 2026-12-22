@@ -16,6 +16,7 @@ import {
 import { listFeedback, updateFeedbackStatus } from '../db/feedback-repository.js';
 import type { FeedbackStatus } from '../db/feedback-repository.js';
 import { getTopPlayers } from '../db/stats-repository.js';
+import { anonymizeUser } from '../db/user-repository.js';
 import { createLogger } from '../logger.js';
 import { logBuffer } from '../utils/log-ring-buffer.js';
 
@@ -77,16 +78,19 @@ export function createAdminApiRouter(db: Database.Database): Router {
 
   /** DELETE /api/v1/admin/users/:id — GDPR anonymization */
   router.delete('/admin/users/:id', (req, res) => {
-    const id = parseInt(req.params['id'] || '0', 10);
-    if (!id || isNaN(id)) {
+    // Digits only: "2abc" or "0x10" must not delete some other user
+    const id = /^[1-9]\d*$/.test(req.params['id']) ? Number(req.params['id']) : NaN;
+    if (!Number.isSafeInteger(id)) {
       res.status(400).json({ error: 'Invalid user ID' });
       return;
     }
+    // Otherwise the last admin could lock everyone out
+    if (req.user?.id === id) {
+      res.status(403).json({ error: 'Cannot delete your own account here' });
+      return;
+    }
     try {
-      db.prepare(`UPDATE users SET username = ?, password_hash = '' WHERE id = ?`).run(
-        `deleted_${String(id)}`,
-        id,
-      );
+      anonymizeUser(db, id);
       logger.info('User anonymized (GDPR)', { userId: id });
       res.json({ data: { deleted: true } });
     } catch (error) {

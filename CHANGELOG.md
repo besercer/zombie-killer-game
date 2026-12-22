@@ -12,6 +12,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - Wenn zwei Multiplayer-Runden gleichzeitig auf einem Server liefen, konnten sie sich gegenseitig ins Spiel greifen: Spielerdaten des einen Raums landeten im anderen, und ein Kartenwechsel in einer Runde ließ in der anderen Dinge verschwinden. Beide Runden führen jetzt getrennte Bücher (#623)
+- Nach 128 zu Ende gespielten Multiplayer-Runden ließ sich keine neue mehr starten, bis der Server neu gestartet wurde. Beendete Runden geben ihren Platz jetzt wieder frei
+
+### Security
+- Vom Admin gelöschte Konten verlieren sofort ihre Anmeldung und ihre Rolle. Bisher blieb eine laufende Sitzung samt Admin-Rechten bestehen
+- Beim Löschen durch den Admin werden jetzt auch Highscores, Statistiken und Fortschritt entfernt, wie in der Datenschutzerklärung zugesagt. Früher gelöschte Konten werden beim nächsten Serverstart nachbereinigt
+- Wer Feedback geschickt hatte, konnte sein Konto nicht löschen. Das geht jetzt
+- Der Name des eingerichteten Admin-Kontos lässt sich nicht mehr von anderen registrieren
 
 
 ## [0.71.0] — 2026-07-30

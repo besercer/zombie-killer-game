@@ -162,6 +162,17 @@ export class World {
     this.flushDestroyed();
   }
 
+  /**
+   * Destroy every entity and its components.
+   *
+   * Stores outlive the world, and the next game on the same entity slice starts
+   * with the same ids — leftover rows would attach to its entities.
+   */
+  destroyAllEntities(): void {
+    this.entities.destroyAll();
+    this.flushDestroyed();
+  }
+
   /** Flush pending entity destructions and clean up their components. */
   private flushDestroyed(): void {
     const destroyed = this.entities.flushDestroyed();

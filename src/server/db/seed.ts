@@ -7,7 +7,7 @@ import type Database from 'better-sqlite3';
 
 import { createLogger } from '../logger';
 
-import { createUser, findUserByUsername, updateUserRole } from './user-repository';
+import { createUser, findUserByUsername, getPasswordHash, updateUserRole, verifyPassword } from './user-repository';
 
 const log = createLogger('seed');
 
@@ -30,6 +30,11 @@ export function seedAdminUser(db: Database.Database): void {
   if (existing) {
     // Ensure existing user has admin role (in case role was changed)
     if (existing.role !== 'admin') {
+      // Someone else may have registered the name before it was configured
+      if (!verifyPassword(getPasswordHash(db, username) ?? '', password)) {
+        log.warn(`User "${username}" exists with a different password — not promoted to admin`);
+        return;
+      }
       updateUserRole(db, existing.id, 'admin');
       log.info(`Upgraded existing user "${username}" to admin role`);
     }

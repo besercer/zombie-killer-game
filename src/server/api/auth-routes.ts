@@ -56,8 +56,10 @@ export function createAuthRouter(db: Database.Database): Router {
       const { username, password } = parsed.data;
 
       // Check if username already taken
+      // The seed name is promoted to admin on every start, so it must stay reserved
+      const isSeedAdmin = username.toLowerCase() === process.env['ADMIN_SEED_USERNAME']?.toLowerCase();
       const existing = findUserByUsername(db, username);
-      if (existing) {
+      if (existing || isSeedAdmin) {
         res.status(409).json({
           data: null,
           error: 'Username already taken',

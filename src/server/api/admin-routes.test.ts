@@ -5,6 +5,7 @@ import type { NextFunction, Request, Response } from 'express';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { initMemoryDatabase } from '../db/database';
+import { createSession, findSession } from '../db/session-repository';
 
 import { createAdminApiRouter } from './admin-routes';
 
@@ -231,6 +232,23 @@ describe('Admin API routes', () => {
   });
 
   describe('DELETE /api/v1/admin/users/:id', () => {
+    beforeEach(() => {
+      // The acting admin of makeApp() has id 1
+      db.prepare(`INSERT INTO users (id, username, password_hash, role) VALUES (1, 'admin', 'hash', 'admin')`).run();
+    });
+
+    it('refuses to delete the acting admin', async () => {
+      const res = await requestDelete(makeApp(db), '/api/v1/admin/users/1');
+      expect(res.status).toBe(403);
+      expect(db.prepare('SELECT username FROM users WHERE id = 1').get()).toEqual({ username: 'admin' });
+    });
+
+    it('works even if someone registered the name deleted_<id>', async () => {
+      db.prepare(`INSERT INTO users (id, username, password_hash) VALUES (2, 'victim', 'h'), (3, 'deleted_2', 'h')`).run();
+      const res = await requestDelete(makeApp(db), '/api/v1/admin/users/2');
+      expect(res.status).toBe(200);
+    });
+
     it('anonymizes a user (GDPR)', async () => {
       db.prepare(`INSERT INTO users (username, password_hash) VALUES ('victim', 'secrethash')`).run();
       const user = db.prepare('SELECT id FROM users WHERE username = ?').get('victim') as { id: number };
@@ -244,13 +262,31 @@ describe('Admin API routes', () => {
         username: string;
         password_hash: string;
       };
-      expect(updated.username).toContain('deleted_');
+      expect(updated.username).toBe(`deleted:${String(user.id)}`);
       expect(updated.password_hash).toBe('');
     });
 
-    it('returns 400 for invalid user ID', async () => {
+    it('ends the sessions and revokes the role of a deleted admin', async () => {
+      db.prepare(
+        `INSERT INTO users (username, display_name, password_hash, role) VALUES ('ex-admin', 'Real Name', 'hash', 'admin')`,
+      ).run();
+      const user = db.prepare('SELECT id FROM users WHERE username = ?').get('ex-admin') as { id: number };
+      const session = createSession(db, user.id);
+      expect(findSession(db, session.token)?.user.role).toBe('admin');
+
+      const res = await requestDelete(makeApp(db), `/api/v1/admin/users/${String(user.id)}`);
+      expect(res.status).toBe(200);
+
+      expect(findSession(db, session.token)).toBeNull();
+      expect(db.prepare('SELECT role, display_name FROM users WHERE id = ?').get(user.id)).toEqual({
+        role: 'player',
+        display_name: null,
+      });
+    });
+
+    it.each(['abc', '2abc', '-1', '1.5', '0x10', '2e1', '2.0000000000000001'])('returns 400 for invalid user ID %s', async (id) => {
       const app = makeApp(db);
-      const res = await requestDelete(app, '/api/v1/admin/users/abc');
+      const res = await requestDelete(app, `/api/v1/admin/users/${id}`);
       expect(res.status).toBe(400);
     });
   });

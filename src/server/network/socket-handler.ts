@@ -25,6 +25,7 @@ import { insertHighscore } from '../db/highscore-repository';
 import { addRunXp, countNewChallengeCompletions, getProgression } from '../db/progression-repository';
 import { findSession } from '../db/session-repository';
 import { upsertGameStats } from '../db/stats-repository';
+import { isActiveUser } from '../db/user-repository';
 import { ServerGameInstance } from '../game/server-game-instance';
 import { createLogger } from '../logger';
 
@@ -220,6 +221,7 @@ export function registerSocketHandlers(io: TypedServer, roomManager: RoomManager
     });
 
     socket.on('lobby:start', (options) => {
+      let createdGame: ServerGameInstance | null = null;
       try {
       const room = roomManager.getPlayerRoom(token.playerId);
       if (!room) return;
@@ -227,6 +229,8 @@ export function registerSocketHandlers(io: TypedServer, roomManager: RoomManager
         socket.emit('error', { code: 'NOT_HOST', message: 'Only the host can start the game' });
         return;
       }
+      // A second start would orphan the running game and its slot
+      if (room.state !== 'waiting') return;
       if (!roomManager.canStart(room)) {
         socket.emit('error', { code: 'NOT_READY', message: 'Not all players are ready' });
         return;
@@ -249,6 +253,7 @@ export function registerSocketHandlers(io: TypedServer, roomManager: RoomManager
 
       // Create the authoritative server game instance
       const gameInstance = new ServerGameInstance(mapData, difficulty, undefined, seedCode);
+      createdGame = gameInstance;
 
       // Broadcast theme-boundary map rotations (barrier without map data —
       // clients derive the identical layout from seedCode + wave)
@@ -327,7 +332,11 @@ export function registerSocketHandlers(io: TypedServer, roomManager: RoomManager
       // Add all players from the room
       const playerStates: PlayerState[] = [];
       const playerNicknames = new Map<string, string>();
+      // Kept for the whole game: a disconnect drops the entry in authenticatedPlayers
+      const playerUserIds = new Map<string, number>();
       for (const [playerId, lobbyPlayer] of room.players) {
+        const lobbyUserId = authenticatedPlayers.get(playerId);
+        if (lobbyUserId !== undefined) playerUserIds.set(playerId, lobbyUserId);
         const entityId = gameInstance.addPlayer(playerId, lobbyPlayer.nickname, lobbyPlayer.colorIndex, lobbyPlayer.classId);
         statsTracker.registerPlayer(playerId, entityId);
         afkTracker.addPlayer(playerId);
@@ -373,8 +382,12 @@ export function registerSocketHandlers(io: TypedServer, roomManager: RoomManager
           for (const [playerId, stats] of allStats) {
             const nickname = playerNicknames.get(playerId) ?? 'Unknown';
             const accuracy = statsTracker.getAccuracy(playerId);
+            const startUserId = playerUserIds.get(playerId);
+            // Players who left for good are no longer credited to their account
             const playerUserId = authenticatedPlayers.get(playerId) ?? null;
             try {
+              // Deleted during the game: saving would bring the removed profile back
+              if (startUserId !== undefined && !isActiveUser(db, startUserId)) continue;
               insertHighscore(db, {
                 nickname,
                 wave,
@@ -441,15 +454,22 @@ export function registerSocketHandlers(io: TypedServer, roomManager: RoomManager
         afkTrackers.get(room.id)?.stop();
         afkTrackers.delete(room.id);
         activeGames.delete(room.id);
-        room.state = 'waiting';
 
-        // Reset ready states so host can't instant-start the next game
-        for (const player of room.players.values()) {
-          player.isReady = false;
-        }
+        // Deferred: this callback runs in the middle of the game's tick, and the
+        // remaining systems still work on its entities. The room only reopens
+        // afterwards, so a restart always finds the slot released.
+        setImmediate(() => {
+          gameInstance.destroy();
+          room.state = 'waiting';
 
-        // Send updated lobby state so clients can show the room view
-        io.to(room.id).emit('lobby:update', roomManager.toLobbyState(room));
+          // Reset ready states so host can't instant-start the next game
+          for (const player of room.players.values()) {
+            player.isReady = false;
+          }
+
+          // Send updated lobby state so clients can show the room view
+          io.to(room.id).emit('lobby:update', roomManager.toLobbyState(room));
+        });
       });
 
       // Store and start the game
@@ -467,6 +487,16 @@ export function registerSocketHandlers(io: TypedServer, roomManager: RoomManager
       });
       } catch (err) {
         log.error('lobby:start failed', err, { playerId: token.playerId });
+        const room = roomManager.getPlayerRoom(token.playerId);
+        if (!room) return;
+        createdGame?.destroy();
+        activeGames.delete(room.id);
+        afkTrackers.get(room.id)?.stop();
+        afkTrackers.delete(room.id);
+        disconnectHandlers.delete(room.id);
+        statsTrackers.get(room.id)?.destroy();
+        statsTrackers.delete(room.id);
+        room.state = 'waiting';
       }
     });
 
