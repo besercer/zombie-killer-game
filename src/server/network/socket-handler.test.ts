@@ -478,6 +478,26 @@ describe('registerSocketHandlers', () => {
       expect(errors.some((e) => (e as { code: string }).code === 'NOT_READY')).toBe(true);
     });
 
+    it('grants no XP to a player who disconnected before the end', () => {
+      const db = initMemoryDatabase();
+      const user = createUser(db, 'Player1', 'password123');
+      const dbIo = createMockIO();
+      registerSocketHandlers(dbIo as never, roomManager, db);
+      const setCallback = vi.spyOn(ServerGameInstance.prototype, 'setGameOverCallback');
+      const host = createMockSocket('db-socket');
+      host.handshake = { headers: { cookie: `${SESSION_COOKIE_NAME}=${createSession(db, user.id).token}` } };
+      dbIo.connectionHandler?.(host);
+      triggerEvent(host, 'lobby:create', { nickname: 'Player1' });
+      triggerEvent(host, 'lobby:start', {});
+      const onGameOver = setCallback.mock.calls[0]?.[0];
+      setCallback.mockRestore();
+
+      triggerEvent(host, 'disconnect', 'transport close');
+      onGameOver?.(3, {});
+
+      expect(getProgression(db, user.id)).toBeNull();
+    });
+
     it('ignores a second start while a game is running', () => {
       const setCallback = vi.spyOn(ServerGameInstance.prototype, 'setGameOverCallback');
       const host = connectClient(io, 'host-socket');

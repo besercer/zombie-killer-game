@@ -284,7 +284,7 @@ describe('Admin API routes', () => {
       });
     });
 
-    it.each(['abc', '2abc', '-1', '1.5'])('returns 400 for invalid user ID %s', async (id) => {
+    it.each(['abc', '2abc', '-1', '1.5', '0x10', '2e1', '2.0000000000000001'])('returns 400 for invalid user ID %s', async (id) => {
       const app = makeApp(db);
       const res = await requestDelete(app, `/api/v1/admin/users/${id}`);
       expect(res.status).toBe(400);

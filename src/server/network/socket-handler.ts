@@ -382,10 +382,12 @@ export function registerSocketHandlers(io: TypedServer, roomManager: RoomManager
           for (const [playerId, stats] of allStats) {
             const nickname = playerNicknames.get(playerId) ?? 'Unknown';
             const accuracy = statsTracker.getAccuracy(playerId);
-            const playerUserId = playerUserIds.get(playerId) ?? null;
+            const startUserId = playerUserIds.get(playerId);
+            // Players who left for good are no longer credited to their account
+            const playerUserId = authenticatedPlayers.get(playerId) ?? null;
             try {
               // Deleted during the game: saving would bring the removed profile back
-              if (playerUserId !== null && !isActiveUser(db, playerUserId)) continue;
+              if (startUserId !== undefined && !isActiveUser(db, startUserId)) continue;
               insertHighscore(db, {
                 nickname,
                 wave,

@@ -78,9 +78,9 @@ export function createAdminApiRouter(db: Database.Database): Router {
 
   /** DELETE /api/v1/admin/users/:id — GDPR anonymization */
   router.delete('/admin/users/:id', (req, res) => {
-    // Number(), not parseInt(): "2abc" must not delete user 2
-    const id = Number(req.params['id']);
-    if (!Number.isSafeInteger(id) || id <= 0) {
+    // Digits only: "2abc" or "0x10" must not delete some other user
+    const id = /^[1-9]\d*$/.test(req.params['id']) ? Number(req.params['id']) : NaN;
+    if (!Number.isSafeInteger(id)) {
       res.status(400).json({ error: 'Invalid user ID' });
       return;
     }
