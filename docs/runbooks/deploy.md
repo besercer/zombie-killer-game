@@ -133,9 +133,9 @@ docker compose down -v         # Stoppen + DB loeschen (!)
 ### SQLite Backup
 
 ```bash
-# Backup erstellen (im laufenden Betrieb sicher dank WAL-Modus)
-docker compose exec app cp /app/data/zombie-killer.db /app/data/backup.db
-docker compose cp app:/app/data/backup.db ./backup-$(date +%Y%m%d).db
+# Backup-API statt cp: eine reine Dateikopie verliert Daten, die noch im WAL stehen
+docker compose exec app node --input-type=commonjs -e "require('better-sqlite3')('/app/data/zombie-killer.db').backup('/app/data/backup.db')"
+docker compose cp app:/app/data/backup.db ~/zombie-killer-backup-$(date +%Y%m%d).db
 ```
 
 ### Nginx
