@@ -1,0 +1,24 @@
+{
+  "rain": {
+    "particleDensity": 140,
+    "ambientRadiusFactor": 0.85,
+    "soundLoop": "weather_rain"
+  },
+  "storm": {
+    "windLoop": "weather_wind",
+    "thunderSound": "thunder",
+    "lightning": {
+      "minIntervalMs": 6000,
+      "maxIntervalMs": 14000,
+      "flashDurationMs": 300,
+      "fullSightMs": 900
+    }
+  },
+  "blackout": {
+    "lightRadiusOverride": 110,
+    "minWave": 10,
+    "burstChance": 0.15,
+    "burstDurationSec": 8,
+    "burstMinWave": 12
+  }
+}

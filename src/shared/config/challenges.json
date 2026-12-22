@@ -1,0 +1,154 @@
+{
+  "challenges": [
+    {
+      "id": "reach_wave_10",
+      "difficulty": "easy",
+      "conditionType": "reach_wave",
+      "conditionValue": 10,
+      "currencyReward": 100,
+      "i18nKey": "challenge.reach_wave_10"
+    },
+    {
+      "id": "reach_wave_15",
+      "difficulty": "medium",
+      "conditionType": "reach_wave",
+      "conditionValue": 15,
+      "currencyReward": 250,
+      "i18nKey": "challenge.reach_wave_15"
+    },
+    {
+      "id": "reach_wave_20",
+      "difficulty": "hard",
+      "conditionType": "reach_wave",
+      "conditionValue": 20,
+      "currencyReward": 500,
+      "i18nKey": "challenge.reach_wave_20"
+    },
+    {
+      "id": "kills_50",
+      "difficulty": "easy",
+      "conditionType": "total_kills",
+      "conditionValue": 50,
+      "currencyReward": 100,
+      "i18nKey": "challenge.kills_50"
+    },
+    {
+      "id": "kills_100",
+      "difficulty": "medium",
+      "conditionType": "total_kills",
+      "conditionValue": 100,
+      "currencyReward": 250,
+      "i18nKey": "challenge.kills_100"
+    },
+    {
+      "id": "kills_200",
+      "difficulty": "hard",
+      "conditionType": "total_kills",
+      "conditionValue": 200,
+      "currencyReward": 500,
+      "i18nKey": "challenge.kills_200"
+    },
+    {
+      "id": "accuracy_75",
+      "difficulty": "medium",
+      "conditionType": "min_accuracy",
+      "conditionValue": 75,
+      "currencyReward": 250,
+      "i18nKey": "challenge.accuracy_75"
+    },
+    {
+      "id": "accuracy_90",
+      "difficulty": "hard",
+      "conditionType": "min_accuracy",
+      "conditionValue": 90,
+      "currencyReward": 500,
+      "i18nKey": "challenge.accuracy_90"
+    },
+    {
+      "id": "boss_kill",
+      "difficulty": "medium",
+      "conditionType": "boss_kills",
+      "conditionValue": 1,
+      "currencyReward": 250,
+      "i18nKey": "challenge.boss_kill"
+    },
+    {
+      "id": "boss_kills_3",
+      "difficulty": "hard",
+      "conditionType": "boss_kills",
+      "conditionValue": 3,
+      "currencyReward": 500,
+      "i18nKey": "challenge.boss_kills_3"
+    },
+    {
+      "id": "scout_run",
+      "difficulty": "easy",
+      "conditionType": "play_class",
+      "conditionValue": 0,
+      "conditionClass": "scout",
+      "currencyReward": 100,
+      "i18nKey": "challenge.scout_run"
+    },
+    {
+      "id": "medic_run",
+      "difficulty": "easy",
+      "conditionType": "play_class",
+      "conditionValue": 0,
+      "conditionClass": "medic",
+      "currencyReward": 100,
+      "i18nKey": "challenge.medic_run"
+    },
+    {
+      "id": "demo_run",
+      "difficulty": "easy",
+      "conditionType": "play_class",
+      "conditionValue": 0,
+      "conditionClass": "demolitions",
+      "currencyReward": 100,
+      "i18nKey": "challenge.demo_run"
+    },
+    {
+      "id": "no_damage_wave",
+      "difficulty": "medium",
+      "conditionType": "no_damage_waves",
+      "conditionValue": 1,
+      "currencyReward": 250,
+      "i18nKey": "challenge.no_damage_wave"
+    },
+    {
+      "id": "survive_extreme",
+      "difficulty": "hard",
+      "conditionType": "play_difficulty",
+      "conditionValue": 0,
+      "conditionDifficulty": "extreme",
+      "currencyReward": 500,
+      "i18nKey": "challenge.survive_extreme"
+    },
+    {
+      "id": "damage_5000",
+      "difficulty": "medium",
+      "conditionType": "damage_dealt",
+      "conditionValue": 5000,
+      "currencyReward": 250,
+      "i18nKey": "challenge.damage_5000"
+    },
+    {
+      "id": "damage_10000",
+      "difficulty": "hard",
+      "conditionType": "damage_dealt",
+      "conditionValue": 10000,
+      "currencyReward": 500,
+      "i18nKey": "challenge.damage_10000"
+    },
+    {
+      "id": "multiplayer_win",
+      "difficulty": "medium",
+      "conditionType": "multiplayer_wave",
+      "conditionValue": 5,
+      "currencyReward": 250,
+      "i18nKey": "challenge.multiplayer_win"
+    }
+  ],
+  "dailyCount": 3,
+  "streakBonusMultiplier": 0.1
+}

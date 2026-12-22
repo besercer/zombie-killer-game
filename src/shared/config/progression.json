@@ -1,0 +1,31 @@
+{
+  "xpRules": {
+    "perWave": 25,
+    "perKill": 2,
+    "perBossKill": 150,
+    "perChallengeCompletion": 200,
+    "difficultyMultipliers": {
+      "easy": 0.6,
+      "normal": 1.0,
+      "hard": 1.3,
+      "extreme": 1.7,
+      "nightmare": 2.2
+    },
+    "mpBonusMultiplier": 1.15,
+    "maxXpPerRun": 4000
+  },
+  "ranks": [
+    { "id": "rekrut", "xpRequired": 0, "unlocks": [] },
+    { "id": "ueberlebender", "xpRequired": 500, "unlocks": [{ "type": "color", "id": 5 }] },
+    { "id": "kundschafter", "xpRequired": 1500, "unlocks": [{ "type": "color", "id": 6 }] },
+    { "id": "veteran", "xpRequired": 3500, "unlocks": [{ "type": "color", "id": 7 }] },
+    { "id": "jaeger", "xpRequired": 7000, "unlocks": [] },
+    { "id": "schleifer", "xpRequired": 12500, "unlocks": [{ "type": "color", "id": 8 }] },
+    { "id": "zerstoerer", "xpRequired": 20000, "unlocks": [] },
+    { "id": "kriegsherr", "xpRequired": 30000, "unlocks": [{ "type": "color", "id": 9 }] },
+    { "id": "alptraumwandler", "xpRequired": 45000, "unlocks": [] },
+    { "id": "apex", "xpRequired": 65000, "unlocks": [] },
+    { "id": "legende", "xpRequired": 90000, "unlocks": [] },
+    { "id": "overwatch", "xpRequired": 120000, "unlocks": [] }
+  ]
+}

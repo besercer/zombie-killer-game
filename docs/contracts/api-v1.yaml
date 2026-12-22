@@ -1,0 +1,597 @@
+openapi: 3.1.0
+info:
+  title: Zombie-Killer REST API
+  version: 1.0.0
+  description: |
+    REST API for the Zombie-Killer cooperative survival shooter.
+    Session-based authentication via httpOnly cookies.
+
+servers:
+  - url: http://localhost:3001
+    description: Local development
+  - url: https://zombie-killer.example.com
+    description: Production
+
+tags:
+  - name: auth
+    description: Authentication (register, login, logout, session)
+  - name: highscores
+    description: Highscores and player stats
+  - name: profile
+    description: Public player profiles
+  - name: challenges
+    description: Daily challenges
+  - name: feedback
+    description: User feedback
+  - name: admin
+    description: Admin dashboard (requires admin role)
+  - name: health
+    description: Server health check
+
+paths:
+  /health:
+    get:
+      tags: [health]
+      summary: Server health check
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, example: ok }
+                  uptime: { type: number }
+                  rooms: { type: integer }
+
+  /auth/register:
+    post:
+      tags: [auth]
+      summary: Register a new account
+      description: Creates a new user account. Rate limited to 5 requests per minute.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, password]
+              properties:
+                username: { type: string, minLength: 3, maxLength: 20 }
+                password: { type: string, minLength: 8 }
+      responses:
+        '200':
+          description: Account created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '400':
+          description: Validation error or username taken
+        '429':
+          description: Rate limit exceeded
+
+  /auth/login:
+    post:
+      tags: [auth]
+      summary: Login with credentials
+      description: Rate limited to 10 requests per minute.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, password]
+              properties:
+                username: { type: string }
+                password: { type: string }
+      responses:
+        '200':
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '401':
+          description: Invalid credentials
+        '429':
+          description: Rate limit exceeded
+
+  /auth/logout:
+    post:
+      tags: [auth]
+      summary: Logout (clear session)
+      responses:
+        '200':
+          description: Session cleared
+
+  /auth/me:
+    get:
+      tags: [auth]
+      summary: Get current authenticated user
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: Authenticated user info
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id: { type: integer }
+                      username: { type: string }
+                      displayName: { type: string }
+                      role: { type: string, enum: [player, tester, admin] }
+        '401':
+          description: Not authenticated
+    delete:
+      tags: [auth]
+      summary: Delete own account (GDPR)
+      description: Rate limited to 3 requests per hour.
+      security:
+        - sessionCookie: []
+      responses:
+        '204':
+          description: Account deleted
+        '401':
+          description: Not authenticated
+        '429':
+          description: Rate limit exceeded
+
+  /api/v1/highscores:
+    get:
+      tags: [highscores]
+      summary: List highscores
+      parameters:
+        - name: nickname
+          in: query
+          schema: { type: string }
+        - name: difficulty
+          in: query
+          schema: { type: string, enum: [easy, normal, hard, extreme] }
+        - name: class
+          in: query
+          schema: { type: string }
+        - name: period
+          in: query
+          schema: { type: string, enum: [week, month, alltime] }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+      responses:
+        '200':
+          description: Highscore list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/HighscoreEntry'
+                  meta:
+                    type: object
+                    properties:
+                      total: { type: integer }
+    post:
+      tags: [highscores]
+      summary: Submit a highscore
+      description: Rate limited to 5 requests per minute.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HighscoreSubmission'
+      responses:
+        '200':
+          description: Highscore saved
+        '400':
+          description: Validation error
+        '429':
+          description: Rate limit exceeded
+
+  /api/v1/stats/{nickname}:
+    get:
+      tags: [highscores]
+      summary: Get aggregated stats for a player
+      parameters:
+        - name: nickname
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Player stats
+        '404':
+          description: Player not found
+
+  /api/v1/profile/{nickname}:
+    get:
+      tags: [profile]
+      summary: Get public player profile
+      description: Rate limited to 60 requests per minute.
+      parameters:
+        - name: nickname
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Player profile
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/PlayerProfile'
+                  meta:
+                    type: object
+                    properties:
+                      requestId: { type: string }
+        '404':
+          description: Player not found
+
+  /api/v1/challenges/today:
+    get:
+      tags: [challenges]
+      summary: Get today's daily challenges
+      responses:
+        '200':
+          description: Challenge list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Challenge'
+                  meta:
+                    type: object
+                    properties:
+                      date: { type: string }
+                      total: { type: integer }
+
+  /api/v1/challenges/progress:
+    post:
+      tags: [challenges]
+      summary: Submit challenge progress
+      security:
+        - sessionCookie: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Progress updated
+        '401':
+          description: Not authenticated
+
+  /api/v1/feedback:
+    post:
+      tags: [feedback]
+      summary: Submit feedback
+      description: Rate limited to 5 per minute per user + IP.
+      security:
+        - sessionCookie: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [category, message]
+              properties:
+                category: { type: string, enum: [bug, feature, balance, ui, other] }
+                message: { type: string, minLength: 10, maxLength: 2000 }
+      responses:
+        '200':
+          description: Feedback submitted
+        '401':
+          description: Not authenticated
+        '429':
+          description: Rate limit exceeded
+    get:
+      tags: [feedback, admin]
+      summary: List all feedback (admin only)
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: Feedback list with pagination
+        '403':
+          description: Not an admin
+
+  /api/v1/feedback/{id}:
+    patch:
+      tags: [feedback, admin]
+      summary: Update feedback status (admin only)
+      security:
+        - sessionCookie: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: { type: string, enum: [new, reviewed, accepted, rejected, done] }
+      responses:
+        '200':
+          description: Feedback updated
+        '403':
+          description: Not an admin
+
+  /api/v1/admin/overview:
+    get:
+      tags: [admin]
+      summary: Server overview statistics
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: Overview stats
+        '403':
+          description: Not an admin
+
+  /api/v1/admin/activity:
+    get:
+      tags: [admin]
+      summary: Recent activity log
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: Activity list
+        '403':
+          description: Not an admin
+
+  /api/v1/admin/users:
+    get:
+      tags: [admin]
+      summary: List all users
+      security:
+        - sessionCookie: []
+      parameters:
+        - name: search
+          in: query
+          schema: { type: string }
+      responses:
+        '200':
+          description: User list
+        '403':
+          description: Not an admin
+
+  /api/v1/admin/users/{id}:
+    delete:
+      tags: [admin]
+      summary: Delete a user
+      security:
+        - sessionCookie: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: User deleted
+        '403':
+          description: Not an admin
+
+  /api/v1/admin/users/{id}/role:
+    patch:
+      tags: [admin]
+      summary: Change user role
+      security:
+        - sessionCookie: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [role]
+              properties:
+                role: { type: string, enum: [player, tester, admin] }
+      responses:
+        '200':
+          description: Role updated
+        '403':
+          description: Not an admin / self-role-change
+
+  /api/v1/admin/feedback:
+    get:
+      tags: [admin]
+      summary: List feedback (admin)
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: Feedback list
+        '403':
+          description: Not an admin
+
+  /api/v1/admin/feedback/export:
+    get:
+      tags: [admin]
+      summary: Export feedback as CSV
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: CSV file
+          content:
+            text/csv:
+              schema:
+                type: string
+        '403':
+          description: Not an admin
+
+  /api/v1/admin/feedback/{id}/status:
+    patch:
+      tags: [admin]
+      summary: Update feedback status
+      security:
+        - sessionCookie: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status: { type: string, enum: [new, reviewed, accepted, rejected, done] }
+      responses:
+        '200':
+          description: Status updated
+        '403':
+          description: Not an admin
+
+  /api/v1/admin/stats/difficulty:
+    get:
+      tags: [admin]
+      summary: Difficulty distribution stats
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: Distribution data
+        '403':
+          description: Not an admin
+
+  /api/v1/admin/stats/top-players:
+    get:
+      tags: [admin]
+      summary: Top players stats
+      security:
+        - sessionCookie: []
+      parameters:
+        - name: sort
+          in: query
+          schema: { type: string, enum: [best_wave, total_kills, total_games] }
+      responses:
+        '200':
+          description: Top players list
+        '403':
+          description: Not an admin
+
+  /api/v1/admin/logs:
+    get:
+      tags: [admin]
+      summary: Server logs (ring buffer)
+      security:
+        - sessionCookie: []
+      parameters:
+        - name: level
+          in: query
+          schema: { type: string, enum: [info, warn, error, debug] }
+        - name: search
+          in: query
+          schema: { type: string }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 500 }
+      responses:
+        '200':
+          description: Log entries
+        '403':
+          description: Not an admin
+
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: zk-session
+
+  schemas:
+    AuthResponse:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            id: { type: integer }
+            username: { type: string }
+            displayName: { type: string }
+
+    HighscoreEntry:
+      type: object
+      properties:
+        id: { type: integer }
+        nickname: { type: string }
+        wave: { type: integer }
+        kills: { type: integer }
+        accuracy: { type: number }
+        damageDealt: { type: integer }
+        duration: { type: integer }
+        playerCount: { type: integer }
+        bossKills: { type: integer }
+        difficulty: { type: string }
+        characterClass: { type: string }
+        createdAt: { type: string, format: date-time }
+
+    HighscoreSubmission:
+      type: object
+      required: [nickname, wave, kills, shotsFired, shotsHit, damageDealt, duration, playerCount]
+      properties:
+        nickname: { type: string, minLength: 1, maxLength: 20 }
+        wave: { type: integer, minimum: 1 }
+        kills: { type: integer, minimum: 0 }
+        shotsFired: { type: integer, minimum: 0 }
+        shotsHit: { type: integer, minimum: 0 }
+        damageDealt: { type: integer, minimum: 0 }
+        duration: { type: integer, minimum: 0 }
+        playerCount: { type: integer, minimum: 1, maximum: 4 }
+        bossKills: { type: integer, minimum: 0 }
+        difficulty: { type: string }
+        characterClass: { type: string }
+
+    PlayerProfile:
+      type: object
+      properties:
+        nickname: { type: string }
+        totalGames: { type: integer }
+        totalKills: { type: integer }
+        bestWave: { type: integer }
+        accuracy: { type: number }
+        playtime: { type: integer }
+        favoriteClass: { type: string }
+        recentGames: { type: array }
+
+    Challenge:
+      type: object
+      properties:
+        id: { type: string }
+        difficulty: { type: string }
+        conditionType: { type: string }
+        progress: { type: integer }
+        completed: { type: boolean }
+        streakDays: { type: integer }

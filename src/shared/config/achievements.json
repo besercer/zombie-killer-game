@@ -1,0 +1,211 @@
+{
+  "achievements": [
+    {
+      "id": "first_blood",
+      "titleKey": "ach.first_blood.title",
+      "descKey": "ach.first_blood.desc",
+      "icon": "🩸",
+      "type": "kills_single",
+      "threshold": 1,
+      "secret": false
+    },
+    {
+      "id": "zombie_killer",
+      "titleKey": "ach.zombie_killer.title",
+      "descKey": "ach.zombie_killer.desc",
+      "icon": "💀",
+      "type": "kills_single",
+      "threshold": 50,
+      "secret": false
+    },
+    {
+      "id": "mass_murderer",
+      "titleKey": "ach.mass_murderer.title",
+      "descKey": "ach.mass_murderer.desc",
+      "icon": "☠",
+      "type": "kills_single",
+      "threshold": 200,
+      "secret": false
+    },
+    {
+      "id": "exterminator",
+      "titleKey": "ach.exterminator.title",
+      "descKey": "ach.exterminator.desc",
+      "icon": "🔥",
+      "type": "kills_total",
+      "threshold": 1000,
+      "secret": false
+    },
+    {
+      "id": "apocalypse",
+      "titleKey": "ach.apocalypse.title",
+      "descKey": "ach.apocalypse.desc",
+      "icon": "💣",
+      "type": "kills_total",
+      "threshold": 5000,
+      "secret": true
+    },
+    {
+      "id": "survivor",
+      "titleKey": "ach.survivor.title",
+      "descKey": "ach.survivor.desc",
+      "icon": "🛡",
+      "type": "wave_reached",
+      "threshold": 5,
+      "secret": false
+    },
+    {
+      "id": "veteran",
+      "titleKey": "ach.veteran.title",
+      "descKey": "ach.veteran.desc",
+      "icon": "⭐",
+      "type": "wave_reached",
+      "threshold": 10,
+      "secret": false
+    },
+    {
+      "id": "elite",
+      "titleKey": "ach.elite.title",
+      "descKey": "ach.elite.desc",
+      "icon": "🎖",
+      "type": "wave_reached",
+      "threshold": 20,
+      "secret": false
+    },
+    {
+      "id": "legend",
+      "titleKey": "ach.legend.title",
+      "descKey": "ach.legend.desc",
+      "icon": "👑",
+      "type": "wave_reached",
+      "threshold": 30,
+      "secret": true
+    },
+    {
+      "id": "boss_slayer",
+      "titleKey": "ach.boss_slayer.title",
+      "descKey": "ach.boss_slayer.desc",
+      "icon": "⚔",
+      "type": "bosses_killed",
+      "threshold": 1,
+      "secret": false
+    },
+    {
+      "id": "boss_hunter",
+      "titleKey": "ach.boss_hunter.title",
+      "descKey": "ach.boss_hunter.desc",
+      "icon": "🗡",
+      "type": "bosses_killed",
+      "threshold": 5,
+      "secret": false
+    },
+    {
+      "id": "perfect_wave",
+      "titleKey": "ach.perfect_wave.title",
+      "descKey": "ach.perfect_wave.desc",
+      "icon": "✨",
+      "type": "perfect_waves",
+      "threshold": 1,
+      "secret": false
+    },
+    {
+      "id": "untouchable",
+      "titleKey": "ach.untouchable.title",
+      "descKey": "ach.untouchable.desc",
+      "icon": "🌟",
+      "type": "perfect_waves",
+      "threshold": 5,
+      "secret": true
+    },
+    {
+      "id": "sharpshooter",
+      "titleKey": "ach.sharpshooter.title",
+      "descKey": "ach.sharpshooter.desc",
+      "icon": "🎯",
+      "type": "accuracy_75",
+      "threshold": 1,
+      "secret": false
+    },
+    {
+      "id": "god_like",
+      "titleKey": "ach.god_like.title",
+      "descKey": "ach.god_like.desc",
+      "icon": "⚡",
+      "type": "god_like_streak",
+      "threshold": 1,
+      "secret": false
+    },
+    {
+      "id": "big_spender",
+      "titleKey": "ach.big_spender.title",
+      "descKey": "ach.big_spender.desc",
+      "icon": "💰",
+      "type": "currency_spent",
+      "threshold": 1000,
+      "secret": false
+    },
+    {
+      "id": "arms_dealer",
+      "titleKey": "ach.arms_dealer.title",
+      "descKey": "ach.arms_dealer.desc",
+      "icon": "🔫",
+      "type": "weapons_owned",
+      "threshold": 4,
+      "secret": false
+    },
+    {
+      "id": "knife_fight",
+      "titleKey": "ach.knife_fight.title",
+      "descKey": "ach.knife_fight.desc",
+      "icon": "🔪",
+      "type": "melee_kills_single",
+      "threshold": 30,
+      "secret": false
+    },
+    {
+      "id": "explosives_expert",
+      "titleKey": "ach.explosives_expert.title",
+      "descKey": "ach.explosives_expert.desc",
+      "icon": "💥",
+      "type": "grenade_multikill",
+      "threshold": 5,
+      "secret": false
+    },
+    {
+      "id": "team_player",
+      "titleKey": "ach.team_player.title",
+      "descKey": "ach.team_player.desc",
+      "icon": "🤝",
+      "type": "revives",
+      "threshold": 1,
+      "secret": false
+    },
+    {
+      "id": "fully_loaded",
+      "titleKey": "ach.fully_loaded.title",
+      "descKey": "ach.fully_loaded.desc",
+      "icon": "🔧",
+      "type": "weapon_maxed",
+      "threshold": 1,
+      "secret": false
+    },
+    {
+      "id": "campaign_complete",
+      "titleKey": "ach.campaign_complete.title",
+      "descKey": "ach.campaign_complete.desc",
+      "icon": "🏆",
+      "type": "campaign_finished",
+      "threshold": 1,
+      "secret": false
+    },
+    {
+      "id": "hive_mind_slayer",
+      "titleKey": "ach.hive_mind_slayer.title",
+      "descKey": "ach.hive_mind_slayer.desc",
+      "icon": "🧠",
+      "type": "wave_reached",
+      "threshold": 25,
+      "secret": false
+    }
+  ]
+}

@@ -1,0 +1,386 @@
+asyncapi: 3.0.0
+info:
+  title: Zombie-Killer WebSocket API
+  version: 1.0.0
+  description: |
+    Socket.IO real-time events for the Zombie-Killer multiplayer game.
+    Transport: WebSocket via Socket.IO v4.
+    Broadcast rate: 20Hz (50ms interval) for game state snapshots.
+
+servers:
+  development:
+    host: localhost:3001
+    protocol: wss
+    description: Local development server
+  production:
+    host: zombie-killer.example.com
+    protocol: wss
+    description: Production server
+
+channels:
+  # ── Client-to-Server (C2S) ──────────────────────────────────
+  input:
+    address: input
+    description: Per-tick player input (sent every game frame)
+    messages:
+      InputMessage:
+        payload:
+          type: object
+          required: [seq, keys, mouseAngle, mouseDown, actions]
+          properties:
+            seq:
+              type: integer
+              description: Sequence number for client-side prediction reconciliation
+            keys:
+              type: array
+              items: { type: string }
+              description: Currently pressed movement keys (w/a/s/d)
+            mouseAngle:
+              type: number
+              description: Aim direction in radians
+            mouseDown:
+              type: boolean
+              description: Whether fire button is held
+            actions:
+              type: array
+              description: Discrete actions this frame
+              items:
+                type: object
+                properties:
+                  type:
+                    type: string
+                    enum: [reload, grenade, interact, weaponSwitch, weaponScroll, shopPurchase, shopUpgrade, ready]
+
+  lobby-create:
+    address: lobby:create
+    description: Create a new multiplayer room
+    messages:
+      CreateRoom:
+        payload:
+          type: object
+          required: [nickname]
+          properties:
+            nickname: { type: string, minLength: 3, maxLength: 16 }
+            isPublic: { type: boolean, default: false }
+
+  lobby-join:
+    address: lobby:join
+    description: Join an existing room by code
+    messages:
+      JoinRoom:
+        payload:
+          type: object
+          required: [nickname, roomCode]
+          properties:
+            nickname: { type: string, minLength: 3, maxLength: 16 }
+            roomCode: { type: string, pattern: "^[A-Z0-9]{6}$" }
+
+  lobby-ready:
+    address: lobby:ready
+    description: Toggle ready state in lobby
+
+  lobby-color-select:
+    address: lobby:colorSelect
+    description: Select player color (0-9 palette index)
+    messages:
+      ColorSelect:
+        payload:
+          type: integer
+          minimum: 0
+          maximum: 9
+
+  lobby-class-select:
+    address: lobby:classSelect
+    description: Select character class
+    messages:
+      ClassSelect:
+        payload:
+          type: string
+          enum: [soldier, medic, scout, engineer, demolitions]
+
+  lobby-start:
+    address: lobby:start
+    description: Host starts the game (requires all players ready)
+    messages:
+      StartGame:
+        payload:
+          type: object
+          properties:
+            difficulty: { type: string, enum: [easy, normal, hard, extreme] }
+
+  lobby-leave:
+    address: lobby:leave
+    description: Leave current room
+
+  lobby-list-public:
+    address: lobby:listPublic
+    description: Request list of joinable public rooms
+
+  lobby-spectate:
+    address: lobby:spectate
+    description: Join room as spectator (view-only, max 4)
+    messages:
+      Spectate:
+        payload:
+          type: object
+          required: [roomCode, nickname]
+          properties:
+            roomCode: { type: string }
+            nickname: { type: string }
+
+  spectator-ping:
+    address: spectator:ping
+    description: Spectator places a marker on the map
+    messages:
+      SpectatorPing:
+        payload:
+          type: object
+          required: [x, y]
+          properties:
+            x: { type: number }
+            y: { type: number }
+
+  # ── Server-to-Client (S2C) ──────────────────────────────────
+  state:
+    address: state
+    description: Authoritative game state snapshot (broadcast 20Hz)
+    messages:
+      GameStateSnapshot:
+        payload:
+          type: object
+          required: [tick, lastProcessedInput, gameState, wave, players, zombies, projectiles, barricades, grenades]
+          properties:
+            tick: { type: integer }
+            lastProcessedInput:
+              type: object
+              description: Per-player last processed input sequence
+            gameState:
+              type: string
+              enum: [MAIN_MENU, IN_GAME, PAUSED, GAME_OVER]
+            wave:
+              type: object
+              properties:
+                waveNumber: { type: integer }
+                state: { type: string, enum: [PREP, ACTIVE, COMPLETE, GAME_OVER] }
+                zombiesRemaining: { type: integer }
+                zombiesTotal: { type: integer }
+                prepTimeLeft: { type: number }
+            players:
+              type: array
+              items:
+                $ref: '#/components/schemas/PlayerState'
+            zombies:
+              type: array
+              items:
+                $ref: '#/components/schemas/ZombieState'
+            projectiles:
+              type: array
+              items:
+                $ref: '#/components/schemas/ProjectileState'
+            barricades:
+              type: array
+            grenades:
+              type: array
+            items:
+              type: array
+            doors:
+              type: array
+
+  lobby-update:
+    address: lobby:update
+    description: Lobby state changed (players, ready, colors, classes)
+    messages:
+      LobbyState:
+        payload:
+          type: object
+          properties:
+            roomId: { type: string }
+            roomCode: { type: string }
+            players:
+              type: array
+              items:
+                type: object
+                properties:
+                  playerId: { type: string }
+                  nickname: { type: string }
+                  colorIndex: { type: integer }
+                  classId: { type: string }
+                  isReady: { type: boolean }
+                  isHost: { type: boolean }
+            maxPlayers: { type: integer, default: 4 }
+            canStart: { type: boolean }
+            spectatorCount: { type: integer }
+
+  game-start:
+    address: game:start
+    description: Game is starting — clients initialize world
+    messages:
+      GameStartPayload:
+        payload:
+          type: object
+          properties:
+            tick: { type: integer }
+            mapName: { type: string }
+            seedCode: { type: string }
+            players: { type: array }
+            difficulty: { type: string }
+
+  game-over:
+    address: game:over
+    description: Game ended — final stats
+    messages:
+      GameOverPayload:
+        payload:
+          type: object
+          properties:
+            wave: { type: integer }
+            kills:
+              type: object
+              description: "playerId → kill count"
+
+  connected:
+    address: connected
+    description: Connection confirmed with assigned player ID
+    messages:
+      Connected:
+        payload:
+          type: object
+          properties:
+            playerId: { type: string }
+
+  player-joined:
+    address: player:joined
+    description: Another player joined the room
+    messages:
+      PlayerJoined:
+        payload:
+          type: object
+          properties:
+            nickname: { type: string }
+            playerId: { type: string }
+
+  player-left:
+    address: player:left
+    description: Player disconnected or left
+    messages:
+      PlayerLeft:
+        payload:
+          type: object
+          properties:
+            nickname: { type: string }
+            playerId: { type: string }
+
+  host-migrated:
+    address: host:migrated
+    description: Host reassigned to another player
+    messages:
+      HostMigrated:
+        payload:
+          type: object
+          properties:
+            newHostId: { type: string }
+            newHostNickname: { type: string }
+
+  lobby-public-rooms:
+    address: lobby:publicRooms
+    description: List of joinable public rooms
+    messages:
+      PublicRoomList:
+        payload:
+          type: array
+          items:
+            type: object
+            properties:
+              code: { type: string }
+              hostNickname: { type: string }
+              playerCount: { type: integer }
+              maxPlayers: { type: integer }
+              spectatorCount: { type: integer }
+
+  spectator-count:
+    address: spectator:count
+    description: Spectator count changed
+    messages:
+      SpectatorCount:
+        payload:
+          type: integer
+
+  spectator-joined:
+    address: spectator:joined
+    description: Spectator joined room
+    messages:
+      SpectatorJoined:
+        payload:
+          type: object
+          properties:
+            nickname: { type: string }
+
+  spectator-left:
+    address: spectator:left
+    description: Spectator left room
+
+  afk-warning:
+    address: afk:warning
+    description: AFK warning — player will be kicked soon
+    messages:
+      AfkWarning:
+        payload:
+          type: object
+          properties:
+            secondsLeft: { type: number }
+
+  afk-kicked:
+    address: afk:kicked
+    description: Player removed for inactivity
+
+  error:
+    address: error
+    description: Server-side error
+    messages:
+      ServerError:
+        payload:
+          type: object
+          properties:
+            code: { type: string }
+            message: { type: string }
+
+components:
+  schemas:
+    PlayerState:
+      type: object
+      properties:
+        entityId: { type: integer }
+        playerId: { type: string }
+        nickname: { type: string }
+        x: { type: number }
+        y: { type: number }
+        rotation: { type: number }
+        hp: { type: integer }
+        maxHp: { type: integer }
+        weaponType: { type: string }
+        colorIndex: { type: integer }
+        classId: { type: string }
+        isDowned: { type: boolean }
+        reviveProgress: { type: number }
+
+    ZombieState:
+      type: object
+      properties:
+        entityId: { type: integer }
+        x: { type: number }
+        y: { type: number }
+        rotation: { type: number }
+        hp: { type: integer }
+        maxHp: { type: integer }
+        type: { type: string, enum: [standard, fast, tank, exploding, corrupted] }
+        isBoss: { type: boolean }
+        bossType: { type: string }
+
+    ProjectileState:
+      type: object
+      properties:
+        entityId: { type: integer }
+        x: { type: number }
+        y: { type: number }
+        rotation: { type: number }
+        weaponType: { type: string }

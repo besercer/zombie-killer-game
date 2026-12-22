@@ -1,0 +1,55 @@
+{
+  "spawnInterval": 14000,
+  "maxOnMap": 3,
+  "pickupRadius": 32,
+  "despawnTime": 30000,
+  "capWavesPerBonus": 5,
+  "killDropCapBonus": 2,
+  "types": {
+    "ammo": {
+      "weight": 28,
+      "ammoPercent": 0.5,
+      "color": "0xfbbf24"
+    },
+    "grenade": {
+      "weight": 16,
+      "grenadeCount": 1,
+      "color": "0xff6600"
+    },
+    "medkit": {
+      "weight": 20,
+      "healAmount": 50,
+      "color": "0x44ff44"
+    },
+    "armor": {
+      "weight": 12,
+      "shieldAmount": 25,
+      "shieldMax": 50,
+      "color": "0x88aaff"
+    },
+    "speed": {
+      "weight": 8,
+      "speedMultiplier": 1.5,
+      "durationMs": 8000,
+      "color": "0x44ccff"
+    },
+    "coins": {
+      "weight": 12,
+      "currencyAmount": 60,
+      "color": "0xffd700"
+    },
+    "damage_boost": {
+      "weight": 8,
+      "damageMultiplier": 1.5,
+      "durationMs": 10000,
+      "color": "0xff4488"
+    },
+    "nuke": {
+      "weight": 3,
+      "minWave": 10,
+      "nukeDamage": 150,
+      "nukeRadius": 420,
+      "color": "0xff2222"
+    }
+  }
+}

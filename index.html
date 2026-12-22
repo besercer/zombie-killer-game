@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="de" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no" />
+    <title>Zombie-Killer</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/client/ui/styles/global.css" />
+  </head>
+  <body class="bg-neutral-950 text-neutral-50 font-body overflow-hidden">
+    <!-- Game Canvas Container -->
+    <div id="game-container" class="absolute inset-0"></div>
+
+    <!-- UI Overlay Layer (HUD, Menus, Banners) -->
+    <div id="ui-overlay" class="absolute inset-0 pointer-events-none" style="z-index: 30">
+      <!-- HUD elements will be injected here -->
+    </div>
+
+    <!-- Shop Overlay Layer (between HUD and Menus) -->
+    <div id="shop-overlay" class="absolute inset-0" style="z-index: 40; display: none">
+      <!-- Shop will be injected here -->
+    </div>
+
+    <!-- Lobby Layer (between Shop and Menu) -->
+    <div id="lobby-overlay" class="absolute inset-0" style="z-index: 45; display: none">
+      <!-- Lobby will be injected here -->
+    </div>
+
+    <!-- Campaign Layer (mission select, briefing) -->
+    <div id="campaign-overlay" class="absolute inset-0" style="z-index: 47; display: none">
+      <!-- Campaign will be injected here -->
+    </div>
+
+    <!-- Auth Layer (login/register, above lobby) -->
+    <div id="auth-overlay" class="absolute inset-0" style="z-index: 48; display: none">
+      <!-- Auth forms will be injected here -->
+    </div>
+
+    <!-- Menu Layer -->
+    <div id="menu-overlay" class="absolute inset-0" style="z-index: 50">
+      <!-- Menus will be injected here -->
+    </div>
+
+    <!-- Leaderboard Layer (above menu) -->
+    <div id="leaderboard-overlay" class="absolute inset-0" style="z-index: 55; display: none">
+      <!-- Leaderboard will be injected here -->
+    </div>
+
+    <!-- Daily Challenges Layer (above menu) -->
+    <div id="challenge-overlay" class="absolute inset-0" style="z-index: 56; display: none">
+      <!-- Daily challenges will be injected here -->
+    </div>
+
+    <!-- Player Profile Layer (highest overlay — shown above leaderboard) -->
+    <div id="profile-overlay" class="absolute inset-0" style="z-index: 58; display: none">
+      <!-- Profile page will be injected here -->
+    </div>
+
+    <!-- SVG filters for colorblind modes — hidden, referenced via CSS -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0">
+      <defs>
+        <filter id="colorblind-protanopia" color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" values="
+            0.567  0.433  0.000  0  0
+            0.558  0.442  0.000  0  0
+            0.000  0.242  0.758  0  0
+            0.000  0.000  0.000  1  0
+          "/>
+        </filter>
+        <filter id="colorblind-deuteranopia" color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" values="
+            0.625  0.375  0.000  0  0
+            0.700  0.300  0.000  0  0
+            0.000  0.300  0.700  0  0
+            0.000  0.000  0.000  1  0
+          "/>
+        </filter>
+        <filter id="colorblind-tritanopia" color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" values="
+            0.950  0.050  0.000  0  0
+            0.000  0.433  0.567  0  0
+            0.000  0.475  0.525  0  0
+            0.000  0.000  0.000  1  0
+          "/>
+        </filter>
+      </defs>
+    </svg>
+
+    <script type="module" src="/src/client/main.ts"></script>
+  </body>
+</html>

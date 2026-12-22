@@ -1,0 +1,166 @@
+{
+  "poolSize": 1000,
+  "maxPoolSize": 2000,
+  "effects": {
+    "blood": {
+      "count": 10,
+      "lifetime": 500,
+      "speed": 100,
+      "size": 4,
+      "color": "0xef4444",
+      "fadeOut": true
+    },
+    "melee_blood": {
+      "count": 5,
+      "lifetime": 400,
+      "speed": 140,
+      "size": 5,
+      "color": "0xef4444",
+      "fadeOut": true
+    },
+    "melee_slash": {
+      "count": 5,
+      "lifetime": 180,
+      "speed": 200,
+      "size": 3,
+      "color": "0xc0c0c0",
+      "fadeOut": true
+    },
+    "melee_slash_heavy": {
+      "count": 8,
+      "lifetime": 250,
+      "speed": 280,
+      "size": 4,
+      "color": "0xe0e0e0",
+      "fadeOut": true
+    },
+    "muzzle_flash": {
+      "count": 3,
+      "lifetime": 100,
+      "speed": 50,
+      "size": 5,
+      "color": "0xfbbf24",
+      "fadeOut": true
+    },
+    "explosion": {
+      "count": 20,
+      "lifetime": 600,
+      "speed": 150,
+      "size": 6,
+      "color": "0xf97316",
+      "fadeOut": true
+    },
+    "smoke": {
+      "count": 8,
+      "lifetime": 900,
+      "speed": 15,
+      "size": 8,
+      "color": "0x78716c",
+      "fadeOut": true
+    },
+    "loot": {
+      "count": 6,
+      "lifetime": 500,
+      "speed": 25,
+      "size": 4,
+      "color": "0xfbbf24",
+      "fadeOut": true
+    },
+    "sparks": {
+      "count": 8,
+      "lifetime": 350,
+      "speed": 130,
+      "size": 3,
+      "color": "0x60a5fa",
+      "fadeOut": true
+    },
+    "gore_burst": {
+      "count": 30,
+      "lifetime": 1000,
+      "speed": 220,
+      "size": 7,
+      "color": "0x8b0000",
+      "fadeOut": true
+    },
+    "gore_splatter": {
+      "count": 18,
+      "lifetime": 600,
+      "speed": 100,
+      "size": 6,
+      "color": "0xcc2222",
+      "fadeOut": true
+    },
+    "boss_slam": {
+      "count": 16,
+      "lifetime": 700,
+      "speed": 120,
+      "size": 5,
+      "color": "0xa0826e",
+      "fadeOut": true
+    },
+    "boss_charge_dust": {
+      "count": 6,
+      "lifetime": 400,
+      "speed": 40,
+      "size": 6,
+      "color": "0x8b7355",
+      "fadeOut": true
+    },
+    "boss_summon": {
+      "count": 12,
+      "lifetime": 600,
+      "speed": 60,
+      "size": 4,
+      "color": "0xcc44ff",
+      "fadeOut": true
+    },
+    "boss_death": {
+      "count": 30,
+      "lifetime": 900,
+      "speed": 200,
+      "size": 8,
+      "color": "0xff6622",
+      "fadeOut": true
+    },
+    "boss_phase_shift": {
+      "count": 15,
+      "lifetime": 500,
+      "speed": 80,
+      "size": 5,
+      "color": "0x9944cc",
+      "fadeOut": true
+    },
+    "coin_rain": {
+      "count": 25,
+      "lifetime": 2000,
+      "speed": 60,
+      "size": 5,
+      "color": "0xfbbf24",
+      "fadeOut": true
+    },
+    "player_dust": {
+      "count": 2,
+      "lifetime": 300,
+      "speed": 20,
+      "size": 2,
+      "color": "0x8a8070",
+      "fadeOut": true
+    },
+    "brake_dust": {
+      "count": 3,
+      "lifetime": 400,
+      "speed": 30,
+      "size": 3,
+      "color": "0x9a9080",
+      "fadeOut": true
+    },
+    "poison_burst": {
+      "count": 10,
+      "lifetime": 700,
+      "speed": 60,
+      "size": 5,
+      "color": "0x44ff44",
+      "fadeOut": true
+    }
+  }
+}

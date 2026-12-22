@@ -1,0 +1,46 @@
+{
+  "soldier": {
+    "id": "soldier",
+    "startWeapon": "pistol",
+    "passives": {
+      "reloadSpeedMultiplier": 1.15,
+      "accuracyBonus": 0.10,
+      "startGrenades": 2
+    }
+  },
+  "medic": {
+    "id": "medic",
+    "startWeapon": "pistol",
+    "passives": {
+      "medkitEffectivenessMultiplier": 1.50,
+      "hpRegenPerSec": 0.2,
+      "startGrenades": 2
+    }
+  },
+  "scout": {
+    "id": "scout",
+    "startWeapon": "knife",
+    "passives": {
+      "movementSpeedMultiplier": 1.20,
+      "visibilityRadiusMultiplier": 1.30,
+      "startGrenades": 2
+    }
+  },
+  "engineer": {
+    "id": "engineer",
+    "startWeapon": "pistol",
+    "passives": {
+      "barricadeHpMultiplier": 1.50,
+      "repairSpeedMultiplier": 1.30,
+      "startGrenades": 2
+    }
+  },
+  "demolitions": {
+    "id": "demolitions",
+    "startWeapon": "pistol",
+    "passives": {
+      "explosionRadiusMultiplier": 1.25,
+      "startGrenades": 4
+    }
+  }
+}

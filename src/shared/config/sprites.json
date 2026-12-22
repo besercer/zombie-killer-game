@@ -1,0 +1,63 @@
+{
+  "entities": {
+    "zombie_standard": {
+      "file": "/sprites/zombie-standard.png",
+      "overhang": 1.15
+    },
+    "zombie_fast": {
+      "file": "/sprites/zombie-fast.png",
+      "overhang": 1.15
+    },
+    "zombie_tank": {
+      "file": "/sprites/zombie-tank.png",
+      "overhang": 1.2
+    },
+    "zombie_exploding": {
+      "file": "/sprites/zombie-exploding.png",
+      "overhang": 1.15
+    },
+    "zombie_corrupted": {
+      "file": "/sprites/zombie-corrupted.png",
+      "overhang": 1.15
+    },
+    "boss_brute": {
+      "file": "/sprites/boss-brute.png",
+      "overhang": 1.2
+    },
+    "boss_necromancer": {
+      "file": "/sprites/boss-necromancer.png",
+      "overhang": 1.2
+    },
+    "boss_hivemind": {
+      "file": "/sprites/boss-hivemind.png",
+      "overhang": 1.25
+    },
+    "zombie_splitter": {
+      "file": "/sprites/zombie-splitter.png",
+      "overhang": 1.15
+    },
+    "zombie_spawnling": {
+      "file": "/sprites/zombie-spawnling.png",
+      "overhang": 1.1
+    },
+    "zombie_screamer": {
+      "file": "/sprites/zombie-screamer.png",
+      "overhang": 1.15
+    },
+    "zombie_shielded": {
+      "file": "/sprites/zombie-shielded.png",
+      "overhang": 1.2
+    }
+  },
+  "walls": {
+    "wall_bunker": {
+      "file": "/sprites/wall-bunker.png"
+    },
+    "wall_lab": {
+      "file": "/sprites/wall-lab.png"
+    },
+    "wall_hive": {
+      "file": "/sprites/wall-hive.png"
+    }
+  }
+}

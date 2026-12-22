@@ -1,0 +1,20 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:${HOST_PORT:-3006}:3001"
+    volumes:
+      - game-data:/app/data
+    environment:
+      - NODE_ENV=production
+      - DB_PATH=/app/data/zombie-killer.db
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:3001/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  game-data:

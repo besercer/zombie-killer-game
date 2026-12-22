@@ -1,0 +1,61 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Build outputs
+.next/
+out/
+dist/
+build/
+.turbo/
+
+# Environment
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# TypeScript
+*.tsbuildinfo
+
+# Database
+data/
+
+# Misc
+.vercel/
+.cache/
+*.png
+# Game assets are intentionally tracked (see #587)
+!public/**/*.png
+
+# Simulation run output (#605) — the committed baseline stays immutable
+docs/performance/reports/sim-latest.md
+docs/performance/reports/sim-latest.json
+.playwright-mcp/
+
+# Python-Bytecode der Asset-Skripte
+scripts/__pycache__/

@@ -1,0 +1,214 @@
+{
+  "standard": {
+    "hp": 70,
+    "speed": 80,
+    "damage": 8,
+    "attackCooldown": 1.0,
+    "size": 16,
+    "lootValue": 12,
+    "dropChance": 0.1,
+    "dropTable": [
+      "ammo"
+    ]
+  },
+  "fast": {
+    "hp": 35,
+    "speed": 180,
+    "damage": 6,
+    "attackCooldown": 0.8,
+    "size": 14,
+    "lootValue": 10,
+    "dropChance": 0.08,
+    "dropTable": [
+      "ammo",
+      "grenade"
+    ]
+  },
+  "tank": {
+    "hp": 500,
+    "speed": 45,
+    "damage": 25,
+    "attackCooldown": 1.5,
+    "size": 24,
+    "lootValue": 70,
+    "dropChance": 0.15,
+    "dropTable": [
+      "ammo",
+      "medkit"
+    ],
+    "knockbackResistance": 0.7
+  },
+  "exploding": {
+    "hp": 40,
+    "speed": 100,
+    "damage": 6,
+    "attackCooldown": 1.0,
+    "size": 16,
+    "lootValue": 15,
+    "explosionRadius": 96,
+    "explosionDamage": 60,
+    "dropChance": 0.05,
+    "dropTable": [
+      "ammo"
+    ]
+  },
+  "corrupted": {
+    "hp": 160,
+    "speed": 95,
+    "damage": 8,
+    "attackCooldown": 1.0,
+    "size": 18,
+    "lootValue": 30,
+    "boltCooldown": 2.5,
+    "boltSpeed": 120,
+    "boltDamage": 12,
+    "boltRange": 360,
+    "dropChance": 0.12,
+    "dropTable": [
+      "ammo",
+      "grenade"
+    ]
+  },
+  "splitter": {
+    "hp": 120,
+    "speed": 70,
+    "damage": 10,
+    "attackCooldown": 1.0,
+    "size": 18,
+    "lootValue": 24,
+    "splitInto": "spawnling",
+    "splitCount": 2,
+    "dropChance": 0.1,
+    "dropTable": [
+      "ammo"
+    ]
+  },
+  "spawnling": {
+    "hp": 30,
+    "speed": 160,
+    "damage": 4,
+    "attackCooldown": 0.6,
+    "size": 10,
+    "lootValue": 4,
+    "dropChance": 0.0,
+    "dropTable": []
+  },
+  "screamer": {
+    "hp": 90,
+    "speed": 110,
+    "damage": 6,
+    "attackCooldown": 1.0,
+    "size": 16,
+    "lootValue": 25,
+    "screamCooldown": 6.0,
+    "screamRadius": 220,
+    "screamSpeedBuff": 1.35,
+    "screamBuffDuration": 4.0,
+    "dropChance": 0.1,
+    "dropTable": [
+      "ammo",
+      "grenade"
+    ]
+  },
+  "shielded": {
+    "hp": 200,
+    "speed": 60,
+    "damage": 12,
+    "attackCooldown": 1.2,
+    "size": 18,
+    "lootValue": 40,
+    "frontalDamageReduction": 0.75,
+    "frontalArcDeg": 120,
+    "dropChance": 0.12,
+    "dropTable": [
+      "ammo",
+      "medkit"
+    ]
+  },
+  "brute": {
+    "hp": 2000,
+    "speed": 35,
+    "damage": 40,
+    "attackCooldown": 2.0,
+    "size": 40,
+    "lootValue": 300,
+    "isBoss": true,
+    "dropChance": 1.0,
+    "dropTable": [
+      "medkit",
+      "ammo",
+      "armor"
+    ],
+    "slamRadius": 120,
+    "slamDamage": 30,
+    "slamCooldown": 6.0,
+    "slamWindup": 1.0,
+    "chargeCooldown": 12.0,
+    "chargeWindup": 0.8,
+    "chargeSpeedMultiplier": 3.0,
+    "chargeDamage": 50,
+    "chargeHpThreshold": 0.6,
+    "enrageHpThreshold": 0.25,
+    "enrageSpeedMultiplier": 1.5
+  },
+  "necromancer": {
+    "hp": 1800,
+    "speed": 60,
+    "damage": 15,
+    "attackCooldown": 2.0,
+    "size": 32,
+    "lootValue": 500,
+    "isBoss": true,
+    "dropChance": 1.0,
+    "dropTable": [
+      "medkit",
+      "ammo",
+      "armor"
+    ],
+    "summonCooldown": 8.0,
+    "summonCount": 3,
+    "maxSummons": 6,
+    "boltCooldown": 4.0,
+    "boltSpeed": 80,
+    "boltDamage": 25,
+    "fleeDistance": 150,
+    "preferredDistance": 200,
+    "phaseShiftHpThreshold": 0.4,
+    "phaseShiftDistance": 200
+  },
+  "hivemind": {
+    "hp": 4500,
+    "speed": 38,
+    "damage": 50,
+    "attackCooldown": 1.5,
+    "size": 56,
+    "lootValue": 500,
+    "isBoss": true,
+    "dropChance": 1.0,
+    "dropTable": [
+      "medkit",
+      "ammo",
+      "grenade",
+      "armor"
+    ],
+    "shockwaveRadius": 140,
+    "shockwaveDamage": 35,
+    "shockwaveCooldown": 5.0,
+    "shockwaveWindup": 0.8,
+    "tentacleCount": 3,
+    "tentacleCooldown": 8.0,
+    "tentacleRadius": 80,
+    "tentacleDamage": 12,
+    "tentacleDuration": 5.0,
+    "tentacleWindup": 1.5,
+    "phase2HpThreshold": 0.66,
+    "phase3HpThreshold": 0.33,
+    "teleportCooldown": 10.0,
+    "teleportDistance": 220,
+    "poisonRadius": 120,
+    "poisonDamage": 8,
+    "poisonDuration": 4.0,
+    "miniZombieCount": 3,
+    "miniZombieCooldown": 8.0
+  }
+}

@@ -1,0 +1,86 @@
+import type { Config } from 'tailwindcss';
+
+export default {
+  content: ['./index.html', './landing.html', './src/client/**/*.{ts,html}', './src/landing/**/*.{ts,css}'],
+  theme: {
+    extend: {
+      colors: {
+        neutral: {
+          950: 'var(--color-neutral-950)',
+          900: 'var(--color-neutral-900)',
+          850: 'var(--color-neutral-850)',
+          800: 'var(--color-neutral-800)',
+          700: 'var(--color-neutral-700)',
+          600: 'var(--color-neutral-600)',
+          500: 'var(--color-neutral-500)',
+          400: 'var(--color-neutral-400)',
+          300: 'var(--color-neutral-300)',
+          200: 'var(--color-neutral-200)',
+          100: 'var(--color-neutral-100)',
+          50: 'var(--color-neutral-50)',
+        },
+        green: {
+          950: 'var(--color-green-950)',
+          900: 'var(--color-green-900)',
+          800: 'var(--color-green-800)',
+          700: 'var(--color-green-700)',
+          600: 'var(--color-green-600)',
+          500: 'var(--color-green-500)',
+          400: 'var(--color-green-400)',
+          300: 'var(--color-green-300)',
+          200: 'var(--color-green-200)',
+          100: 'var(--color-green-100)',
+        },
+        red: {
+          950: 'var(--color-red-950)',
+          900: 'var(--color-red-900)',
+          800: 'var(--color-red-800)',
+          700: 'var(--color-red-700)',
+          600: 'var(--color-red-600)',
+          500: 'var(--color-red-500)',
+          400: 'var(--color-red-400)',
+          300: 'var(--color-red-300)',
+          200: 'var(--color-red-200)',
+          100: 'var(--color-red-100)',
+        },
+        amber: {
+          900: 'var(--color-amber-900)',
+          700: 'var(--color-amber-700)',
+          500: 'var(--color-amber-500)',
+          400: 'var(--color-amber-400)',
+          300: 'var(--color-amber-300)',
+        },
+        blue: {
+          900: 'var(--color-blue-900)',
+          700: 'var(--color-blue-700)',
+          500: 'var(--color-blue-500)',
+          400: 'var(--color-blue-400)',
+          300: 'var(--color-blue-300)',
+        },
+      },
+      fontFamily: {
+        body: 'var(--font-body)',
+        display: 'var(--font-display)',
+        mono: 'var(--font-mono)',
+      },
+      borderRadius: {
+        sm: 'var(--radius-sm)',
+        md: 'var(--radius-md)',
+        lg: 'var(--radius-lg)',
+        xl: 'var(--radius-xl)',
+      },
+      transitionDuration: {
+        flash: 'var(--duration-flash)',
+        fast: 'var(--duration-fast)',
+        normal: 'var(--duration-normal)',
+        slow: 'var(--duration-slow)',
+      },
+      transitionTimingFunction: {
+        out: 'var(--ease-out)',
+        spring: 'var(--ease-spring)',
+        smooth: 'var(--ease-smooth)',
+      },
+    },
+  },
+  plugins: [],
+} satisfies Config;

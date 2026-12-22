@@ -1,0 +1,114 @@
+/* Legal pages (Impressum, Datenschutz) — minimal terminal styling */
+
+:root {
+  --legal-bg: #0a0a0f;
+  --legal-text: #d4d4d8;
+  --legal-heading: #e4e4e7;
+  --legal-accent: #44cc44;
+  --legal-border: #27272a;
+  --legal-link: #44cc44;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--legal-bg);
+  color: var(--legal-text);
+  font-family: 'Courier New', monospace;
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+.legal-page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+  min-height: 100vh;
+}
+
+.legal-header {
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--legal-border);
+}
+
+.legal-header h1 {
+  font-size: 1.6rem;
+  color: var(--legal-heading);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-top: 0.5rem;
+}
+
+.legal-back {
+  color: var(--legal-accent);
+  text-decoration: none;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+}
+
+.legal-back:hover {
+  text-decoration: underline;
+}
+
+.legal-content section {
+  margin-bottom: 2rem;
+}
+
+.legal-content h2 {
+  font-size: 1.1rem;
+  color: var(--legal-accent);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--legal-border);
+}
+
+.legal-content h3 {
+  font-size: 0.95rem;
+  color: var(--legal-heading);
+  margin: 1rem 0 0.5rem;
+}
+
+.legal-content p {
+  margin-bottom: 0.75rem;
+}
+
+.legal-content ul {
+  padding-left: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.legal-content li {
+  margin-bottom: 0.25rem;
+}
+
+.legal-content em {
+  color: var(--legal-accent);
+  font-style: normal;
+  font-size: 0.85rem;
+}
+
+.legal-content strong {
+  color: var(--legal-heading);
+}
+
+.legal-footer {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--legal-border);
+  display: flex;
+  gap: 1.5rem;
+  font-size: 0.85rem;
+}
+
+.legal-footer a {
+  color: var(--legal-accent);
+  text-decoration: none;
+}
+
+.legal-footer a:hover {
+  text-decoration: underline;
+}

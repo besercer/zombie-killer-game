@@ -1,0 +1,1233 @@
+[
+  {
+    "difficulty": "normal",
+    "seed": 1337,
+    "diedAtWave": null,
+    "waves": [
+      {
+        "wave": 1,
+        "zombies": 11,
+        "sec": 31.1,
+        "dmg": 0,
+        "earned": 132,
+        "timedOut": false
+      },
+      {
+        "wave": 2,
+        "zombies": 13,
+        "sec": 26.9,
+        "dmg": 0,
+        "earned": 169,
+        "timedOut": false
+      },
+      {
+        "wave": 3,
+        "zombies": 15,
+        "sec": 32.1,
+        "dmg": 0,
+        "earned": 222,
+        "timedOut": false
+      },
+      {
+        "wave": 4,
+        "zombies": 17,
+        "sec": 39.7,
+        "dmg": 0,
+        "earned": 276,
+        "timedOut": false
+      },
+      {
+        "wave": 5,
+        "zombies": 11,
+        "sec": 63.3,
+        "dmg": 0,
+        "earned": 600,
+        "timedOut": false
+      },
+      {
+        "wave": 6,
+        "zombies": 23,
+        "sec": 59.9,
+        "dmg": 0,
+        "earned": 835,
+        "timedOut": false
+      },
+      {
+        "wave": 7,
+        "zombies": 26,
+        "sec": 58,
+        "dmg": 0,
+        "earned": 610,
+        "timedOut": false
+      },
+      {
+        "wave": 8,
+        "zombies": 30,
+        "sec": 47.6,
+        "dmg": 0,
+        "earned": 692,
+        "timedOut": false
+      },
+      {
+        "wave": 9,
+        "zombies": 35,
+        "sec": 46.1,
+        "dmg": 0,
+        "earned": 1054,
+        "timedOut": false
+      },
+      {
+        "wave": 10,
+        "zombies": 21,
+        "sec": 25.2,
+        "dmg": 0,
+        "earned": 435,
+        "timedOut": false
+      },
+      {
+        "wave": 11,
+        "zombies": 47,
+        "sec": 66.2,
+        "dmg": 0,
+        "earned": 1677,
+        "timedOut": false
+      },
+      {
+        "wave": 12,
+        "zombies": 54,
+        "sec": 68.3,
+        "dmg": 0,
+        "earned": 1702,
+        "timedOut": false
+      },
+      {
+        "wave": 13,
+        "zombies": 58,
+        "sec": 83.3,
+        "dmg": 0,
+        "earned": 2108,
+        "timedOut": false
+      },
+      {
+        "wave": 14,
+        "zombies": 63,
+        "sec": 71.5,
+        "dmg": 0,
+        "earned": 2119,
+        "timedOut": false
+      },
+      {
+        "wave": 15,
+        "zombies": 35,
+        "sec": 69.5,
+        "dmg": 0,
+        "earned": 2206,
+        "timedOut": false
+      },
+      {
+        "wave": 16,
+        "zombies": 107,
+        "sec": 81.9,
+        "dmg": 0,
+        "earned": 4766,
+        "timedOut": false
+      },
+      {
+        "wave": 17,
+        "zombies": 75,
+        "sec": 115.3,
+        "dmg": 0,
+        "earned": 3908,
+        "timedOut": false
+      },
+      {
+        "wave": 18,
+        "zombies": 158,
+        "sec": 96.9,
+        "dmg": 0,
+        "earned": 7509,
+        "timedOut": false
+      },
+      {
+        "wave": 19,
+        "zombies": 59,
+        "sec": 119.7,
+        "dmg": 0,
+        "earned": 2783,
+        "timedOut": false
+      },
+      {
+        "wave": 20,
+        "zombies": 23,
+        "sec": 41.5,
+        "dmg": 0,
+        "earned": 725,
+        "timedOut": false
+      },
+      {
+        "wave": 21,
+        "zombies": 92,
+        "sec": 88.6,
+        "dmg": 0,
+        "earned": 4405,
+        "timedOut": false
+      },
+      {
+        "wave": 22,
+        "zombies": 96,
+        "sec": 96.5,
+        "dmg": 0,
+        "earned": 5050,
+        "timedOut": false
+      },
+      {
+        "wave": 23,
+        "zombies": 100,
+        "sec": 138.3,
+        "dmg": 0,
+        "earned": 5878,
+        "timedOut": false
+      },
+      {
+        "wave": 24,
+        "zombies": 105,
+        "sec": 110.3,
+        "dmg": 0,
+        "earned": 5835,
+        "timedOut": false
+      },
+      {
+        "wave": 25,
+        "zombies": 56,
+        "sec": 162.6,
+        "dmg": 0,
+        "earned": 3262,
+        "timedOut": false
+      },
+      {
+        "wave": 26,
+        "zombies": 80,
+        "sec": 251.4,
+        "dmg": 0,
+        "earned": 5403,
+        "timedOut": false
+      },
+      {
+        "wave": 27,
+        "zombies": 117,
+        "sec": 145.4,
+        "dmg": 0,
+        "earned": 6738,
+        "timedOut": false
+      },
+      {
+        "wave": 28,
+        "zombies": 97,
+        "sec": 155.7,
+        "dmg": 0,
+        "earned": 6321,
+        "timedOut": false
+      },
+      {
+        "wave": 29,
+        "zombies": 101,
+        "sec": 178.4,
+        "dmg": 0,
+        "earned": 6273,
+        "timedOut": false
+      },
+      {
+        "wave": 30,
+        "zombies": 53,
+        "sec": 145.9,
+        "dmg": 0,
+        "earned": 4259,
+        "timedOut": false
+      }
+    ]
+  },
+  {
+    "difficulty": "normal",
+    "seed": 4242,
+    "diedAtWave": null,
+    "waves": [
+      {
+        "wave": 1,
+        "zombies": 11,
+        "sec": 300,
+        "dmg": 0,
+        "earned": 24,
+        "timedOut": true
+      }
+    ]
+  },
+  {
+    "difficulty": "normal",
+    "seed": 9001,
+    "diedAtWave": null,
+    "waves": [
+      {
+        "wave": 1,
+        "zombies": 11,
+        "sec": 58.1,
+        "dmg": 0,
+        "earned": 132,
+        "timedOut": false
+      },
+      {
+        "wave": 2,
+        "zombies": 13,
+        "sec": 34.6,
+        "dmg": 0,
+        "earned": 169,
+        "timedOut": false
+      },
+      {
+        "wave": 3,
+        "zombies": 15,
+        "sec": 32.5,
+        "dmg": 0,
+        "earned": 222,
+        "timedOut": false
+      },
+      {
+        "wave": 4,
+        "zombies": 17,
+        "sec": 40.4,
+        "dmg": 0,
+        "earned": 267,
+        "timedOut": false
+      },
+      {
+        "wave": 5,
+        "zombies": 11,
+        "sec": 67,
+        "dmg": 0,
+        "earned": 670,
+        "timedOut": false
+      },
+      {
+        "wave": 6,
+        "zombies": 17,
+        "sec": 52.6,
+        "dmg": 0,
+        "earned": 353,
+        "timedOut": false
+      },
+      {
+        "wave": 7,
+        "zombies": 26,
+        "sec": 56.6,
+        "dmg": 0,
+        "earned": 712,
+        "timedOut": false
+      },
+      {
+        "wave": 8,
+        "zombies": 30,
+        "sec": 52.3,
+        "dmg": 0,
+        "earned": 673,
+        "timedOut": false
+      },
+      {
+        "wave": 9,
+        "zombies": 35,
+        "sec": 40.5,
+        "dmg": 0,
+        "earned": 935,
+        "timedOut": false
+      },
+      {
+        "wave": 10,
+        "zombies": 21,
+        "sec": 29.2,
+        "dmg": 0,
+        "earned": 430,
+        "timedOut": false
+      },
+      {
+        "wave": 11,
+        "zombies": 47,
+        "sec": 83.2,
+        "dmg": 0,
+        "earned": 1686,
+        "timedOut": false
+      },
+      {
+        "wave": 12,
+        "zombies": 54,
+        "sec": 84.2,
+        "dmg": 0,
+        "earned": 2143,
+        "timedOut": false
+      },
+      {
+        "wave": 13,
+        "zombies": 58,
+        "sec": 108.2,
+        "dmg": 0,
+        "earned": 2554,
+        "timedOut": false
+      },
+      {
+        "wave": 14,
+        "zombies": 45,
+        "sec": 123.3,
+        "dmg": 0,
+        "earned": 1956,
+        "timedOut": false
+      },
+      {
+        "wave": 15,
+        "zombies": 18,
+        "sec": 107.2,
+        "dmg": 0,
+        "earned": 1413,
+        "timedOut": false
+      },
+      {
+        "wave": 16,
+        "zombies": 107,
+        "sec": 122.1,
+        "dmg": 0,
+        "earned": 5056,
+        "timedOut": false
+      },
+      {
+        "wave": 17,
+        "zombies": 75,
+        "sec": 98.1,
+        "dmg": 0,
+        "earned": 3306,
+        "timedOut": false
+      },
+      {
+        "wave": 18,
+        "zombies": 79,
+        "sec": 139.4,
+        "dmg": 0,
+        "earned": 4622,
+        "timedOut": false
+      },
+      {
+        "wave": 19,
+        "zombies": 84,
+        "sec": 169.6,
+        "dmg": 0,
+        "earned": 5132,
+        "timedOut": false
+      },
+      {
+        "wave": 20,
+        "zombies": 89,
+        "sec": 63,
+        "dmg": 0,
+        "earned": 4208,
+        "timedOut": false
+      },
+      {
+        "wave": 21,
+        "zombies": 138,
+        "sec": 159,
+        "dmg": 0,
+        "earned": 8061,
+        "timedOut": false
+      },
+      {
+        "wave": 22,
+        "zombies": 96,
+        "sec": 300,
+        "dmg": 0,
+        "earned": 4883,
+        "timedOut": true
+      }
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "seed": 1337,
+    "diedAtWave": null,
+    "waves": [
+      {
+        "wave": 1,
+        "zombies": 11,
+        "sec": 31.1,
+        "dmg": 0,
+        "earned": 132,
+        "timedOut": false
+      },
+      {
+        "wave": 2,
+        "zombies": 13,
+        "sec": 26.9,
+        "dmg": 0,
+        "earned": 169,
+        "timedOut": false
+      },
+      {
+        "wave": 3,
+        "zombies": 15,
+        "sec": 32.1,
+        "dmg": 0,
+        "earned": 222,
+        "timedOut": false
+      },
+      {
+        "wave": 4,
+        "zombies": 17,
+        "sec": 38.5,
+        "dmg": 0,
+        "earned": 276,
+        "timedOut": false
+      },
+      {
+        "wave": 5,
+        "zombies": 11,
+        "sec": 48.1,
+        "dmg": 0,
+        "earned": 542,
+        "timedOut": false
+      },
+      {
+        "wave": 6,
+        "zombies": 23,
+        "sec": 65.1,
+        "dmg": 0,
+        "earned": 973,
+        "timedOut": false
+      },
+      {
+        "wave": 7,
+        "zombies": 26,
+        "sec": 53.9,
+        "dmg": 0,
+        "earned": 632,
+        "timedOut": false
+      },
+      {
+        "wave": 8,
+        "zombies": 24,
+        "sec": 45.3,
+        "dmg": 0,
+        "earned": 704,
+        "timedOut": false
+      },
+      {
+        "wave": 9,
+        "zombies": 35,
+        "sec": 45.2,
+        "dmg": 0,
+        "earned": 936,
+        "timedOut": false
+      },
+      {
+        "wave": 10,
+        "zombies": 21,
+        "sec": 24.5,
+        "dmg": 0,
+        "earned": 553,
+        "timedOut": false
+      },
+      {
+        "wave": 11,
+        "zombies": 47,
+        "sec": 53,
+        "dmg": 0,
+        "earned": 1436,
+        "timedOut": false
+      },
+      {
+        "wave": 12,
+        "zombies": 81,
+        "sec": 82.9,
+        "dmg": 0,
+        "earned": 2666,
+        "timedOut": false
+      },
+      {
+        "wave": 13,
+        "zombies": 58,
+        "sec": 73.2,
+        "dmg": 0,
+        "earned": 1772,
+        "timedOut": false
+      },
+      {
+        "wave": 14,
+        "zombies": 63,
+        "sec": 76.2,
+        "dmg": 0,
+        "earned": 2204,
+        "timedOut": false
+      },
+      {
+        "wave": 15,
+        "zombies": 18,
+        "sec": 94.3,
+        "dmg": 0,
+        "earned": 1408,
+        "timedOut": false
+      },
+      {
+        "wave": 16,
+        "zombies": 142,
+        "sec": 105.5,
+        "dmg": 0,
+        "earned": 6731,
+        "timedOut": false
+      },
+      {
+        "wave": 17,
+        "zombies": 75,
+        "sec": 95.1,
+        "dmg": 0,
+        "earned": 3324,
+        "timedOut": false
+      },
+      {
+        "wave": 18,
+        "zombies": 79,
+        "sec": 112.2,
+        "dmg": 0,
+        "earned": 4198,
+        "timedOut": false
+      },
+      {
+        "wave": 19,
+        "zombies": 84,
+        "sec": 93.1,
+        "dmg": 0,
+        "earned": 3956,
+        "timedOut": false
+      },
+      {
+        "wave": 20,
+        "zombies": 45,
+        "sec": 52.7,
+        "dmg": 0,
+        "earned": 1900,
+        "timedOut": false
+      },
+      {
+        "wave": 21,
+        "zombies": 92,
+        "sec": 94.2,
+        "dmg": 0,
+        "earned": 4589,
+        "timedOut": false
+      },
+      {
+        "wave": 22,
+        "zombies": 96,
+        "sec": 109.2,
+        "dmg": 0,
+        "earned": 5417,
+        "timedOut": false
+      },
+      {
+        "wave": 23,
+        "zombies": 200,
+        "sec": 109.1,
+        "dmg": 0,
+        "earned": 12292,
+        "timedOut": false
+      },
+      {
+        "wave": 24,
+        "zombies": 105,
+        "sec": 152.7,
+        "dmg": 0,
+        "earned": 6515,
+        "timedOut": false
+      },
+      {
+        "wave": 25,
+        "zombies": 56,
+        "sec": 142.2,
+        "dmg": 0,
+        "earned": 3265,
+        "timedOut": false
+      },
+      {
+        "wave": 26,
+        "zombies": 57,
+        "sec": 208.7,
+        "dmg": 0,
+        "earned": 3198,
+        "timedOut": false
+      },
+      {
+        "wave": 27,
+        "zombies": 176,
+        "sec": 160.7,
+        "dmg": 0,
+        "earned": 11524,
+        "timedOut": false
+      },
+      {
+        "wave": 28,
+        "zombies": 121,
+        "sec": 164.4,
+        "dmg": 0,
+        "earned": 7358,
+        "timedOut": false
+      },
+      {
+        "wave": 29,
+        "zombies": 126,
+        "sec": 300,
+        "dmg": 0,
+        "earned": 8376,
+        "timedOut": true
+      }
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "seed": 4242,
+    "diedAtWave": null,
+    "waves": [
+      {
+        "wave": 1,
+        "zombies": 11,
+        "sec": 300,
+        "dmg": 0,
+        "earned": 24,
+        "timedOut": true
+      }
+    ]
+  },
+  {
+    "difficulty": "hard",
+    "seed": 9001,
+    "diedAtWave": null,
+    "waves": [
+      {
+        "wave": 1,
+        "zombies": 11,
+        "sec": 58.1,
+        "dmg": 0,
+        "earned": 132,
+        "timedOut": false
+      },
+      {
+        "wave": 2,
+        "zombies": 13,
+        "sec": 34.6,
+        "dmg": 0,
+        "earned": 169,
+        "timedOut": false
+      },
+      {
+        "wave": 3,
+        "zombies": 15,
+        "sec": 32.5,
+        "dmg": 0,
+        "earned": 222,
+        "timedOut": false
+      },
+      {
+        "wave": 4,
+        "zombies": 17,
+        "sec": 35.2,
+        "dmg": 0,
+        "earned": 267,
+        "timedOut": false
+      },
+      {
+        "wave": 5,
+        "zombies": 11,
+        "sec": 51.5,
+        "dmg": 0,
+        "earned": 608,
+        "timedOut": false
+      },
+      {
+        "wave": 6,
+        "zombies": 23,
+        "sec": 36.7,
+        "dmg": 0,
+        "earned": 522,
+        "timedOut": false
+      },
+      {
+        "wave": 7,
+        "zombies": 26,
+        "sec": 58.6,
+        "dmg": 0,
+        "earned": 928,
+        "timedOut": false
+      },
+      {
+        "wave": 8,
+        "zombies": 30,
+        "sec": 65.7,
+        "dmg": 0,
+        "earned": 1048,
+        "timedOut": false
+      },
+      {
+        "wave": 9,
+        "zombies": 35,
+        "sec": 66.8,
+        "dmg": 0,
+        "earned": 1409,
+        "timedOut": false
+      },
+      {
+        "wave": 10,
+        "zombies": 21,
+        "sec": 33.2,
+        "dmg": 0,
+        "earned": 692,
+        "timedOut": false
+      },
+      {
+        "wave": 11,
+        "zombies": 47,
+        "sec": 59.8,
+        "dmg": 0,
+        "earned": 1431,
+        "timedOut": false
+      },
+      {
+        "wave": 12,
+        "zombies": 44,
+        "sec": 89.4,
+        "dmg": 0,
+        "earned": 1701,
+        "timedOut": false
+      },
+      {
+        "wave": 13,
+        "zombies": 58,
+        "sec": 82.3,
+        "dmg": 0,
+        "earned": 2190,
+        "timedOut": false
+      },
+      {
+        "wave": 14,
+        "zombies": 45,
+        "sec": 111.5,
+        "dmg": 0,
+        "earned": 1723,
+        "timedOut": false
+      },
+      {
+        "wave": 15,
+        "zombies": 35,
+        "sec": 89.2,
+        "dmg": 0,
+        "earned": 2220,
+        "timedOut": false
+      },
+      {
+        "wave": 16,
+        "zombies": 36,
+        "sec": 300,
+        "dmg": 0,
+        "earned": 1411,
+        "timedOut": true
+      }
+    ]
+  },
+  {
+    "difficulty": "extreme",
+    "seed": 1337,
+    "diedAtWave": null,
+    "waves": [
+      {
+        "wave": 1,
+        "zombies": 11,
+        "sec": 31.1,
+        "dmg": 0,
+        "earned": 132,
+        "timedOut": false
+      },
+      {
+        "wave": 2,
+        "zombies": 13,
+        "sec": 26.9,
+        "dmg": 0,
+        "earned": 169,
+        "timedOut": false
+      },
+      {
+        "wave": 3,
+        "zombies": 15,
+        "sec": 32.1,
+        "dmg": 0,
+        "earned": 222,
+        "timedOut": false
+      },
+      {
+        "wave": 4,
+        "zombies": 17,
+        "sec": 36.6,
+        "dmg": 0,
+        "earned": 276,
+        "timedOut": false
+      },
+      {
+        "wave": 5,
+        "zombies": 11,
+        "sec": 57.3,
+        "dmg": 0,
+        "earned": 666,
+        "timedOut": false
+      },
+      {
+        "wave": 6,
+        "zombies": 23,
+        "sec": 55.5,
+        "dmg": 0,
+        "earned": 660,
+        "timedOut": false
+      },
+      {
+        "wave": 7,
+        "zombies": 26,
+        "sec": 43.2,
+        "dmg": 0,
+        "earned": 731,
+        "timedOut": false
+      },
+      {
+        "wave": 8,
+        "zombies": 30,
+        "sec": 67.2,
+        "dmg": 0,
+        "earned": 1264,
+        "timedOut": false
+      },
+      {
+        "wave": 9,
+        "zombies": 35,
+        "sec": 48.9,
+        "dmg": 0,
+        "earned": 1220,
+        "timedOut": false
+      },
+      {
+        "wave": 10,
+        "zombies": 21,
+        "sec": 26.7,
+        "dmg": 0,
+        "earned": 520,
+        "timedOut": false
+      },
+      {
+        "wave": 11,
+        "zombies": 47,
+        "sec": 53.1,
+        "dmg": 0,
+        "earned": 1367,
+        "timedOut": false
+      },
+      {
+        "wave": 12,
+        "zombies": 54,
+        "sec": 58,
+        "dmg": 0,
+        "earned": 1485,
+        "timedOut": false
+      },
+      {
+        "wave": 13,
+        "zombies": 58,
+        "sec": 80.4,
+        "dmg": 0,
+        "earned": 1918,
+        "timedOut": false
+      },
+      {
+        "wave": 14,
+        "zombies": 63,
+        "sec": 75,
+        "dmg": 0,
+        "earned": 2550,
+        "timedOut": false
+      },
+      {
+        "wave": 15,
+        "zombies": 35,
+        "sec": 70.8,
+        "dmg": 0,
+        "earned": 2031,
+        "timedOut": false
+      },
+      {
+        "wave": 16,
+        "zombies": 71,
+        "sec": 83.3,
+        "dmg": 0,
+        "earned": 2851,
+        "timedOut": false
+      },
+      {
+        "wave": 17,
+        "zombies": 53,
+        "sec": 146,
+        "dmg": 0,
+        "earned": 2788,
+        "timedOut": false
+      },
+      {
+        "wave": 18,
+        "zombies": 119,
+        "sec": 93.1,
+        "dmg": 0,
+        "earned": 5065,
+        "timedOut": false
+      },
+      {
+        "wave": 19,
+        "zombies": 84,
+        "sec": 120.2,
+        "dmg": 0,
+        "earned": 4732,
+        "timedOut": false
+      },
+      {
+        "wave": 20,
+        "zombies": 45,
+        "sec": 48.8,
+        "dmg": 0,
+        "earned": 1672,
+        "timedOut": false
+      },
+      {
+        "wave": 21,
+        "zombies": 46,
+        "sec": 160.9,
+        "dmg": 0,
+        "earned": 2067,
+        "timedOut": false
+      },
+      {
+        "wave": 22,
+        "zombies": 68,
+        "sec": 165.5,
+        "dmg": 0,
+        "earned": 3729,
+        "timedOut": false
+      },
+      {
+        "wave": 23,
+        "zombies": 100,
+        "sec": 106.9,
+        "dmg": 0,
+        "earned": 5068,
+        "timedOut": false
+      },
+      {
+        "wave": 24,
+        "zombies": 105,
+        "sec": 103.3,
+        "dmg": 0,
+        "earned": 5905,
+        "timedOut": false
+      },
+      {
+        "wave": 25,
+        "zombies": 56,
+        "sec": 135.1,
+        "dmg": 0,
+        "earned": 2810,
+        "timedOut": false
+      },
+      {
+        "wave": 26,
+        "zombies": 113,
+        "sec": 159,
+        "dmg": 0,
+        "earned": 7313,
+        "timedOut": false
+      },
+      {
+        "wave": 27,
+        "zombies": 117,
+        "sec": 208.2,
+        "dmg": 0,
+        "earned": 8222,
+        "timedOut": false
+      },
+      {
+        "wave": 28,
+        "zombies": 85,
+        "sec": 293.5,
+        "dmg": 0,
+        "earned": 6256,
+        "timedOut": false
+      },
+      {
+        "wave": 29,
+        "zombies": 126,
+        "sec": 176.9,
+        "dmg": 0,
+        "earned": 8404,
+        "timedOut": false
+      },
+      {
+        "wave": 30,
+        "zombies": 66,
+        "sec": 149.3,
+        "dmg": 0,
+        "earned": 5769,
+        "timedOut": false
+      }
+    ]
+  },
+  {
+    "difficulty": "extreme",
+    "seed": 4242,
+    "diedAtWave": null,
+    "waves": [
+      {
+        "wave": 1,
+        "zombies": 11,
+        "sec": 300,
+        "dmg": 0,
+        "earned": 24,
+        "timedOut": true
+      }
+    ]
+  },
+  {
+    "difficulty": "extreme",
+    "seed": 9001,
+    "diedAtWave": null,
+    "waves": [
+      {
+        "wave": 1,
+        "zombies": 11,
+        "sec": 58.1,
+        "dmg": 0,
+        "earned": 132,
+        "timedOut": false
+      },
+      {
+        "wave": 2,
+        "zombies": 13,
+        "sec": 34.6,
+        "dmg": 0,
+        "earned": 169,
+        "timedOut": false
+      },
+      {
+        "wave": 3,
+        "zombies": 15,
+        "sec": 32.5,
+        "dmg": 0,
+        "earned": 222,
+        "timedOut": false
+      },
+      {
+        "wave": 4,
+        "zombies": 17,
+        "sec": 35,
+        "dmg": 0,
+        "earned": 270,
+        "timedOut": false
+      },
+      {
+        "wave": 5,
+        "zombies": 11,
+        "sec": 49.6,
+        "dmg": 0,
+        "earned": 550,
+        "timedOut": false
+      },
+      {
+        "wave": 6,
+        "zombies": 12,
+        "sec": 50.8,
+        "dmg": 0,
+        "earned": 330,
+        "timedOut": false
+      },
+      {
+        "wave": 7,
+        "zombies": 26,
+        "sec": 57.7,
+        "dmg": 0,
+        "earned": 825,
+        "timedOut": false
+      },
+      {
+        "wave": 8,
+        "zombies": 15,
+        "sec": 87.7,
+        "dmg": 0,
+        "earned": 585,
+        "timedOut": false
+      },
+      {
+        "wave": 9,
+        "zombies": 35,
+        "sec": 56.6,
+        "dmg": 0,
+        "earned": 919,
+        "timedOut": false
+      },
+      {
+        "wave": 10,
+        "zombies": 21,
+        "sec": 33.6,
+        "dmg": 0,
+        "earned": 507,
+        "timedOut": false
+      },
+      {
+        "wave": 11,
+        "zombies": 47,
+        "sec": 74.1,
+        "dmg": 0,
+        "earned": 1837,
+        "timedOut": false
+      },
+      {
+        "wave": 12,
+        "zombies": 54,
+        "sec": 86.5,
+        "dmg": 0,
+        "earned": 2264,
+        "timedOut": false
+      },
+      {
+        "wave": 13,
+        "zombies": 29,
+        "sec": 126.9,
+        "dmg": 0,
+        "earned": 1150,
+        "timedOut": false
+      },
+      {
+        "wave": 14,
+        "zombies": 63,
+        "sec": 81.9,
+        "dmg": 0,
+        "earned": 2321,
+        "timedOut": false
+      },
+      {
+        "wave": 15,
+        "zombies": 35,
+        "sec": 83.9,
+        "dmg": 0,
+        "earned": 1949,
+        "timedOut": false
+      },
+      {
+        "wave": 16,
+        "zombies": 71,
+        "sec": 300,
+        "dmg": 0,
+        "earned": 2378,
+        "timedOut": true
+      }
+    ]
+  }
+]

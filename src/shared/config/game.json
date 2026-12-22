@@ -1,0 +1,57 @@
+{
+  "player": {
+    "speed": 200,
+    "maxHp": 100,
+    "iFrameDuration": 500,
+    "damageFlashDuration": 200,
+    "size": 16
+  },
+  "camera": {
+    "lerpFactor": 0.1,
+    "lookAheadFactor": 0.15
+  },
+  "barricade": {
+    "maxHp": 200,
+    "repairRate": 20,
+    "interactionRange": 64
+  },
+  "door": {
+    "maxHp": 80,
+    "interactionRange": 64
+  },
+  "explosiveBarrel": {
+    "maxHp": 80,
+    "explosionRadius": 120,
+    "explosionDamage": 150,
+    "clusterChance": 0.35,
+    "clusterMin": 2,
+    "clusterMax": 3
+  },
+  "brokenLight": {
+    "sparkDamage": 8,
+    "sparkRadius": 24,
+    "sparkIntervalMs": 1500
+  },
+  "poisonPuddle": {
+    "dps": 6,
+    "tickIntervalMs": 500
+  },
+  "grenade": {
+    "maxDamage": 200,
+    "radius": 128,
+    "fuseTime": 0.5,
+    "throwSpeed": 400,
+    "throwRange": 300,
+    "cooldown": 5.0,
+    "startCount": 2,
+    "maxCount": 6
+  },
+  "map": {
+    "tileSize": 32,
+    "spawnSafeDistance": 200
+  },
+  "pathfinding": {
+    "budgetPerTick": 25,
+    "recalcInterval": 400
+  }
+}

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="de" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Datenschutzerklärung — Zombie-Killer</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/landing/legal.css" />
+  </head>
+  <body>
+    <div class="legal-page">
+      <header class="legal-header">
+        <a href="/" class="legal-back">← Zurück</a>
+        <h1>Datenschutzerklärung</h1>
+      </header>
+
+      <main class="legal-content">
+        <section>
+          <h2>1. Verantwortlicher</h2>
+          <p>
+            Verantwortlich für die Datenverarbeitung auf dieser Website ist:<br />
+            [Name hier eintragen]<br />
+            E-Mail: [kontakt@beispiel.de]
+          </p>
+        </section>
+
+        <section>
+          <h2>2. Erhobene Daten</h2>
+
+          <h3>2.1 Account-Daten (bei Registrierung)</h3>
+          <ul>
+            <li><strong>Username:</strong> Frei gewählter Benutzername (kein Klarname erforderlich)</li>
+            <li><strong>Passwort:</strong> Wird gehasht gespeichert (scrypt) — Klartext wird nie gespeichert</li>
+          </ul>
+          <p><em>Rechtsgrundlage:</em> Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung)</p>
+
+          <h3>2.2 Spieldaten</h3>
+          <ul>
+            <li><strong>Highscores:</strong> Welle, Kills, Genauigkeit, Schaden, Spielzeit, Schwierigkeit, Klasse</li>
+            <li><strong>Statistiken:</strong> Aggregierte Spielstatistiken pro Spieler (Gesamtkills, gespielte Spiele)</li>
+            <li><strong>Achievements:</strong> Freigeschaltete Errungenschaften</li>
+          </ul>
+          <p><em>Rechtsgrundlage:</em> Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung — Kernfunktion des Spiels)</p>
+
+          <h3>2.3 Session-Daten</h3>
+          <ul>
+            <li><strong>Session-Token:</strong> Zufällig generiert (256 Bit), als httpOnly-Cookie gespeichert</li>
+            <li><strong>Gültigkeit:</strong> 30 Tage, danach automatisch gelöscht</li>
+          </ul>
+          <p><em>Rechtsgrundlage:</em> Art. 6 Abs. 1 lit. f DSGVO (Berechtigtes Interesse — Authentifizierung)</p>
+
+          <h3>2.4 Feedback</h3>
+          <ul>
+            <li>Kategorie, Text, Zeitstempel (nur bei aktivem Account)</li>
+          </ul>
+
+          <h3>2.5 Server-Logs</h3>
+          <ul>
+            <li><strong>IP-Adresse, Zeitstempel, URL, HTTP-Methode</strong></li>
+            <li>Server-Logs werden für Fehlerbehebung und Sicherheit erhoben</li>
+            <li>In-Memory Ring-Buffer — werden nicht dauerhaft gespeichert</li>
+          </ul>
+          <p><em>Rechtsgrundlage:</em> Art. 6 Abs. 1 lit. f DSGVO (Berechtigtes Interesse — Sicherheit)</p>
+
+          <h3>2.6 Lokale Daten (localStorage)</h3>
+          <ul>
+            <li>Sprache, Charakter-Klasse, Schwierigkeit, Audio-Einstellungen, Spielerfarbe</li>
+            <li>Diese Daten verlassen nie deinen Browser und werden nicht an den Server übertragen</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>3. Keine Drittanbieter-Cookies</h2>
+          <p>
+            Diese Website verwendet <strong>keine Tracking-Cookies, kein Analytics, keine Werbung</strong>.
+            Das einzige Cookie ist der Session-Token für die Anmeldung (httpOnly, Secure, SameSite=Lax).
+          </p>
+        </section>
+
+        <section>
+          <h2>4. Datenspeicherung</h2>
+          <p>
+            Alle Daten werden auf einem selbst-gehosteten Server in Deutschland gespeichert (SQLite-Datenbank).
+            Es findet keine Datenübertragung in Drittländer statt.
+          </p>
+        </section>
+
+        <section>
+          <h2>5. Deine Rechte</h2>
+          <ul>
+            <li><strong>Auskunft (Art. 15):</strong> Du kannst jederzeit Auskunft über deine gespeicherten Daten verlangen</li>
+            <li><strong>Löschung (Art. 17):</strong> Du kannst die Löschung deines Accounts und aller zugehörigen Daten verlangen</li>
+            <li><strong>Berichtigung (Art. 16):</strong> Du kannst die Korrektur falscher Daten verlangen</li>
+            <li><strong>Datenübertragbarkeit (Art. 20):</strong> Du kannst einen Export deiner Daten verlangen</li>
+            <li><strong>Widerspruch (Art. 21):</strong> Du kannst der Verarbeitung deiner Daten widersprechen</li>
+          </ul>
+          <p>Zur Ausübung deiner Rechte: [kontakt@beispiel.de]</p>
+        </section>
+
+        <section>
+          <h2>6. Account-Löschung</h2>
+          <p>
+            Die Account-Löschung kann per E-Mail an [kontakt@beispiel.de] beantragt werden.
+            Bei Löschung werden alle Account-Daten, Highscores, Statistiken und Achievements
+            unwiderruflich entfernt.
+          </p>
+        </section>
+
+        <section>
+          <h2>7. Änderungen</h2>
+          <p>
+            Diese Datenschutzerklärung kann gelegentlich aktualisiert werden.
+            Die aktuelle Version ist immer unter dieser URL verfügbar.
+          </p>
+          <p><em>Stand: März 2026</em></p>
+        </section>
+      </main>
+
+      <footer class="legal-footer">
+        <a href="/">← Zombie-Killer</a>
+        <a href="/impressum">Impressum</a>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,73 @@
+{
+  "baseZombieCount": 15,
+  "zombieCountGrowth": 1.16,
+  "taperStartWave": 12,
+  "postTaperZombiesPerWave": 6,
+  "maxCombinedHpMultiplier": 4.0,
+  "maxCombinedCountMultiplier": 2.5,
+  "baseHpMultiplier": 1.0,
+  "hpGrowthPerWave": 0.06,
+  "spawnIntervalBase": 1.5,
+  "spawnIntervalDecay": 0.93,
+  "spawnIntervalMin": 0.35,
+  "soloScaleFactor": 0.7,
+  "prepDuration": 15,
+  "startPrepDuration": 3,
+  "completeDelay": 2,
+  "typeUnlocks": {
+    "fast": 3,
+    "tank": 5,
+    "exploding": 7,
+    "splitter": 12,
+    "corrupted": 15,
+    "screamer": 16,
+    "shielded": 20
+  },
+  "typeWeights": {
+    "standard": 30,
+    "fast": 18,
+    "tank": 10,
+    "exploding": 10,
+    "splitter": 12,
+    "corrupted": 8,
+    "screamer": 6,
+    "shielded": 6
+  },
+  "maxConcurrentZombies": 200,
+  "lootGrowthPerWave": 0.07,
+  "bossWaves": [
+    {
+      "wave": 5,
+      "bossType": "brute"
+    },
+    {
+      "wave": 10,
+      "bossType": "necromancer"
+    },
+    {
+      "wave": 15,
+      "bossType": "brute"
+    },
+    {
+      "wave": 20,
+      "bossType": "necromancer"
+    },
+    {
+      "wave": 25,
+      "bossType": "hivemind"
+    }
+  ],
+  "hordeEvent": {
+    "enabled": true,
+    "minWave": 8,
+    "chance": 0.25,
+    "triggerAtProgress": 0.5,
+    "warningSec": 3,
+    "durationSec": 20,
+    "spawnIntervalMult": 0.33,
+    "bonusCountFraction": 0.3
+  },
+  "bossWaveZombieReduction": 0.35,
+  "bossSpawnDelay": 3.0,
+  "bossWavePrepBonus": 5.0
+}
