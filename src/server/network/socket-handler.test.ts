@@ -508,7 +508,7 @@ describe('registerSocketHandlers', () => {
       expect(reused).toBe(nextSlice);
     });
 
-    it('saves nothing for an account that was deleted during the game', () => {
+    it.each([false, true])('saves nothing for an account deleted during the game (disconnected: %s)', (disconnects) => {
       const db = initMemoryDatabase();
       const user = createUser(db, 'Player1', 'password123');
       const session = createSession(db, user.id);
@@ -524,6 +524,7 @@ describe('registerSocketHandlers', () => {
       setCallback.mockRestore();
 
       anonymizeUser(db, user.id);
+      if (disconnects) triggerEvent(host, 'disconnect', 'transport close');
       onGameOver?.(3, {});
 
       expect(getProgression(db, user.id)).toBeNull();

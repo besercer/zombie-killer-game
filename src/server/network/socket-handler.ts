@@ -332,7 +332,11 @@ export function registerSocketHandlers(io: TypedServer, roomManager: RoomManager
       // Add all players from the room
       const playerStates: PlayerState[] = [];
       const playerNicknames = new Map<string, string>();
+      // Kept for the whole game: a disconnect drops the entry in authenticatedPlayers
+      const playerUserIds = new Map<string, number>();
       for (const [playerId, lobbyPlayer] of room.players) {
+        const lobbyUserId = authenticatedPlayers.get(playerId);
+        if (lobbyUserId !== undefined) playerUserIds.set(playerId, lobbyUserId);
         const entityId = gameInstance.addPlayer(playerId, lobbyPlayer.nickname, lobbyPlayer.colorIndex, lobbyPlayer.classId);
         statsTracker.registerPlayer(playerId, entityId);
         afkTracker.addPlayer(playerId);
@@ -378,7 +382,7 @@ export function registerSocketHandlers(io: TypedServer, roomManager: RoomManager
           for (const [playerId, stats] of allStats) {
             const nickname = playerNicknames.get(playerId) ?? 'Unknown';
             const accuracy = statsTracker.getAccuracy(playerId);
-            const playerUserId = authenticatedPlayers.get(playerId) ?? null;
+            const playerUserId = playerUserIds.get(playerId) ?? null;
             try {
               // Deleted during the game: saving would bring the removed profile back
               if (playerUserId !== null && !isActiveUser(db, playerUserId)) continue;
