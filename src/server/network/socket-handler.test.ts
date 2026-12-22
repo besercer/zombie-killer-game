@@ -7,6 +7,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { allocateEntitySlice, releaseEntitySlice } from '../../shared/game/ecs/entity-slices';
+import { SESSION_COOKIE_NAME } from '../api/session-middleware';
+import { initMemoryDatabase } from '../db/database';
+import { getProgression } from '../db/progression-repository';
+import { createSession } from '../db/session-repository';
+import { anonymizeUser, createUser } from '../db/user-repository';
 import { ServerGameInstance } from '../game/server-game-instance';
 
 import { RoomManager } from './room-manager';
@@ -473,6 +478,55 @@ describe('registerSocketHandlers', () => {
       expect(errors.some((e) => (e as { code: string }).code === 'NOT_READY')).toBe(true);
     });
 
+    it('ignores a second start while a game is running', () => {
+      const setCallback = vi.spyOn(ServerGameInstance.prototype, 'setGameOverCallback');
+      const host = connectClient(io, 'host-socket');
+      triggerEvent(host, 'lobby:create', { nickname: 'Host' });
+      triggerEvent(host, 'lobby:start', {});
+      triggerEvent(host, 'lobby:start', {});
+
+      const starts = setCallback.mock.calls.length;
+      setCallback.mockRestore();
+      triggerEvent(host, 'lobby:leave');
+      expect(starts).toBe(1);
+    });
+
+    it('reopens the room when starting a game fails', () => {
+      const start = vi.spyOn(ServerGameInstance.prototype, 'setMapRotateCallback').mockImplementation(() => {
+        throw new Error('no capacity');
+      });
+      const host = connectClient(io, 'host-socket');
+      triggerEvent(host, 'lobby:create', { nickname: 'Host' });
+      triggerEvent(host, 'lobby:start', {});
+      start.mockRestore();
+
+      expect(roomManager.getPlayerRoom(host.data['playerId'] as string)?.state).toBe('waiting');
+    });
+
+    it('credits no account that was deleted during the game', () => {
+      const db = initMemoryDatabase();
+      const user = createUser(db, 'Player1', 'password123');
+      const session = createSession(db, user.id);
+      const dbIo = createMockIO();
+      registerSocketHandlers(dbIo as never, roomManager, db);
+      const setCallback = vi.spyOn(ServerGameInstance.prototype, 'setGameOverCallback');
+      const host = createMockSocket('db-socket');
+      host.handshake = { headers: { cookie: `${SESSION_COOKIE_NAME}=${session.token}` } };
+      dbIo.connectionHandler?.(host);
+      triggerEvent(host, 'lobby:create', { nickname: 'Player1' });
+      triggerEvent(host, 'lobby:start', {});
+      const onGameOver = setCallback.mock.calls[0]?.[0];
+      setCallback.mockRestore();
+
+      anonymizeUser(db, user.id);
+      onGameOver?.(3, {});
+
+      expect(getProgression(db, user.id)).toBeNull();
+      const credited = db.prepare('SELECT COUNT(*) AS n FROM highscores WHERE user_id = ?').get(user.id);
+      const saved = db.prepare('SELECT COUNT(*) AS n FROM highscores').get();
+      expect({ credited, saved }).toEqual({ credited: { n: 0 }, saved: { n: 1 } });
+    });
+
     it('frees the entity slice when a game ends by game over', async () => {
       const setCallback = vi.spyOn(ServerGameInstance.prototype, 'setGameOverCallback');
       const host = connectClient(io, 'host-socket');
@@ -487,6 +541,7 @@ describe('registerSocketHandlers', () => {
       onGameOver(3, {});
       await new Promise((resolve) => { setImmediate(resolve); });
 
+      expect(roomManager.getPlayerRoom(host.data['playerId'] as string)?.state).toBe('waiting');
       const next = allocateEntitySlice();
       releaseEntitySlice(next);
       setCallback.mockRestore();

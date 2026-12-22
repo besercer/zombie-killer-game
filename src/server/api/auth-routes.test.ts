@@ -1,6 +1,6 @@
 import type Database from 'better-sqlite3';
 import express from 'express';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { initMemoryDatabase } from '../db/database';
 import { createUser } from '../db/user-repository';
@@ -106,6 +106,16 @@ describe('Auth Routes', () => {
 
       expect(res.status).toBe(409);
       expect(res.body['error']).toBe('Username already taken');
+    });
+
+    it('keeps the configured seed admin name reserved (409)', async () => {
+      vi.stubEnv('ADMIN_SEED_USERNAME', 'Boss');
+      const res = await request(app, 'POST', '/api/v1/auth/register', {
+        username: 'boss',
+        password: 'password123',
+      });
+      vi.unstubAllEnvs();
+      expect(res.status).toBe(409);
     });
 
     it('rejects too short username (400)', async () => {

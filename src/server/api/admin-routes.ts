@@ -83,6 +83,11 @@ export function createAdminApiRouter(db: Database.Database): Router {
       res.status(400).json({ error: 'Invalid user ID' });
       return;
     }
+    // Otherwise the last admin could lock everyone out
+    if (req.user?.id === id) {
+      res.status(403).json({ error: 'Cannot delete your own account here' });
+      return;
+    }
     try {
       anonymizeUser(db, id);
       logger.info('User anonymized (GDPR)', { userId: id });

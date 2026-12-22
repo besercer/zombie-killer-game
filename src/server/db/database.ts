@@ -153,6 +153,12 @@ export function initDatabase(dbPath: string): Database.Database {
   migrateAddColumn(db, 'highscores', 'character_class', "TEXT NOT NULL DEFAULT 'soldier'");
   migrateAddColumn(db, 'highscores', 'difficulty', "TEXT NOT NULL DEFAULT 'normal'");
 
+  // Accounts anonymized before deletion also revoked access kept role and sessions
+  db.exec(`
+    DELETE FROM sessions WHERE user_id IN (SELECT id FROM users WHERE password_hash = '');
+    UPDATE users SET role = 'player', display_name = NULL WHERE password_hash = '';
+  `);
+
   // Indexes for filter queries
   db.exec(`
     CREATE INDEX IF NOT EXISTS idx_highscores_difficulty ON highscores(difficulty);

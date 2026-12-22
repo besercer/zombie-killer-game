@@ -108,6 +108,11 @@ export function getUserById(db: Database.Database, id: number): User | null {
   return mapRow(row);
 }
 
+/** False for deleted and anonymized accounts (the latter have no password hash). */
+export function isActiveUser(db: Database.Database, userId: number): boolean {
+  return db.prepare(`SELECT 1 FROM users WHERE id = ? AND password_hash != ''`).get(userId) !== undefined;
+}
+
 /**
  * Anonymize a user but keep the row, so highscores and feedback stay consistent.
  * Sessions and role must go too: a live session would otherwise keep its access.
@@ -116,7 +121,7 @@ export function anonymizeUser(db: Database.Database, userId: number): void {
   db.transaction(() => {
     db.prepare(
       `UPDATE users SET username = ?, display_name = NULL, password_hash = '', role = 'player' WHERE id = ?`,
-    ).run(`deleted_${String(userId)}`, userId);
+    ).run(`deleted:${String(userId)}`, userId); // ':' cannot be registered, so no collision
     db.prepare('DELETE FROM sessions WHERE user_id = ?').run(userId);
   })();
 }

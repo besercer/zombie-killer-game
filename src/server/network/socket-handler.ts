@@ -25,6 +25,7 @@ import { insertHighscore } from '../db/highscore-repository';
 import { addRunXp, countNewChallengeCompletions, getProgression } from '../db/progression-repository';
 import { findSession } from '../db/session-repository';
 import { upsertGameStats } from '../db/stats-repository';
+import { isActiveUser } from '../db/user-repository';
 import { ServerGameInstance } from '../game/server-game-instance';
 import { createLogger } from '../logger';
 
@@ -227,6 +228,8 @@ export function registerSocketHandlers(io: TypedServer, roomManager: RoomManager
         socket.emit('error', { code: 'NOT_HOST', message: 'Only the host can start the game' });
         return;
       }
+      // A second start would orphan the running game and its slot
+      if (room.state !== 'waiting') return;
       if (!roomManager.canStart(room)) {
         socket.emit('error', { code: 'NOT_READY', message: 'Not all players are ready' });
         return;
@@ -373,7 +376,10 @@ export function registerSocketHandlers(io: TypedServer, roomManager: RoomManager
           for (const [playerId, stats] of allStats) {
             const nickname = playerNicknames.get(playerId) ?? 'Unknown';
             const accuracy = statsTracker.getAccuracy(playerId);
-            const playerUserId = authenticatedPlayers.get(playerId) ?? null;
+            // The account may have been deleted while its connection stayed open
+            const connectedUserId = authenticatedPlayers.get(playerId);
+            const playerUserId =
+              connectedUserId !== undefined && isActiveUser(db, connectedUserId) ? connectedUserId : null;
             try {
               insertHighscore(db, {
                 nickname,
@@ -441,18 +447,22 @@ export function registerSocketHandlers(io: TypedServer, roomManager: RoomManager
         afkTrackers.get(room.id)?.stop();
         afkTrackers.delete(room.id);
         activeGames.delete(room.id);
-        room.state = 'waiting';
+
         // Deferred: this callback runs in the middle of the game's tick, and the
-        // remaining systems still work on its entities.
-        setImmediate(() => { gameInstance.destroy(); });
+        // remaining systems still work on its entities. The room only reopens
+        // afterwards, so a restart always finds the slot released.
+        setImmediate(() => {
+          gameInstance.destroy();
+          room.state = 'waiting';
 
-        // Reset ready states so host can't instant-start the next game
-        for (const player of room.players.values()) {
-          player.isReady = false;
-        }
+          // Reset ready states so host can't instant-start the next game
+          for (const player of room.players.values()) {
+            player.isReady = false;
+          }
 
-        // Send updated lobby state so clients can show the room view
-        io.to(room.id).emit('lobby:update', roomManager.toLobbyState(room));
+          // Send updated lobby state so clients can show the room view
+          io.to(room.id).emit('lobby:update', roomManager.toLobbyState(room));
+        });
       });
 
       // Store and start the game
@@ -470,6 +480,8 @@ export function registerSocketHandlers(io: TypedServer, roomManager: RoomManager
       });
       } catch (err) {
         log.error('lobby:start failed', err, { playerId: token.playerId });
+        const room = roomManager.getPlayerRoom(token.playerId);
+        if (room && !activeGames.has(room.id)) room.state = 'waiting';
       }
     });
 
