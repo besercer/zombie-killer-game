@@ -221,6 +221,7 @@ export function registerSocketHandlers(io: TypedServer, roomManager: RoomManager
     });
 
     socket.on('lobby:start', (options) => {
+      let createdGame: ServerGameInstance | null = null;
       try {
       const room = roomManager.getPlayerRoom(token.playerId);
       if (!room) return;
@@ -252,6 +253,7 @@ export function registerSocketHandlers(io: TypedServer, roomManager: RoomManager
 
       // Create the authoritative server game instance
       const gameInstance = new ServerGameInstance(mapData, difficulty, undefined, seedCode);
+      createdGame = gameInstance;
 
       // Broadcast theme-boundary map rotations (barrier without map data —
       // clients derive the identical layout from seedCode + wave)
@@ -376,11 +378,10 @@ export function registerSocketHandlers(io: TypedServer, roomManager: RoomManager
           for (const [playerId, stats] of allStats) {
             const nickname = playerNicknames.get(playerId) ?? 'Unknown';
             const accuracy = statsTracker.getAccuracy(playerId);
-            // The account may have been deleted while its connection stayed open
-            const connectedUserId = authenticatedPlayers.get(playerId);
-            const playerUserId =
-              connectedUserId !== undefined && isActiveUser(db, connectedUserId) ? connectedUserId : null;
+            const playerUserId = authenticatedPlayers.get(playerId) ?? null;
             try {
+              // Deleted during the game: saving would bring the removed profile back
+              if (playerUserId !== null && !isActiveUser(db, playerUserId)) continue;
               insertHighscore(db, {
                 nickname,
                 wave,
@@ -481,7 +482,15 @@ export function registerSocketHandlers(io: TypedServer, roomManager: RoomManager
       } catch (err) {
         log.error('lobby:start failed', err, { playerId: token.playerId });
         const room = roomManager.getPlayerRoom(token.playerId);
-        if (room && !activeGames.has(room.id)) room.state = 'waiting';
+        if (!room) return;
+        createdGame?.destroy();
+        activeGames.delete(room.id);
+        afkTrackers.get(room.id)?.stop();
+        afkTrackers.delete(room.id);
+        disconnectHandlers.delete(room.id);
+        statsTrackers.get(room.id)?.destroy();
+        statsTrackers.delete(room.id);
+        room.state = 'waiting';
       }
     });
 

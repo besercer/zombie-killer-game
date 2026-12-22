@@ -491,9 +491,11 @@ describe('registerSocketHandlers', () => {
       expect(starts).toBe(1);
     });
 
-    it('reopens the room when starting a game fails', () => {
-      const start = vi.spyOn(ServerGameInstance.prototype, 'setMapRotateCallback').mockImplementation(() => {
-        throw new Error('no capacity');
+    it.each(['setMapRotateCallback', 'start'] as const)('recovers when %s fails during the start', (method) => {
+      const nextSlice = allocateEntitySlice();
+      releaseEntitySlice(nextSlice);
+      const start = vi.spyOn(ServerGameInstance.prototype, method).mockImplementation(() => {
+        throw new Error('start failed');
       });
       const host = connectClient(io, 'host-socket');
       triggerEvent(host, 'lobby:create', { nickname: 'Host' });
@@ -501,9 +503,12 @@ describe('registerSocketHandlers', () => {
       start.mockRestore();
 
       expect(roomManager.getPlayerRoom(host.data['playerId'] as string)?.state).toBe('waiting');
+      const reused = allocateEntitySlice();
+      releaseEntitySlice(reused);
+      expect(reused).toBe(nextSlice);
     });
 
-    it('credits no account that was deleted during the game', () => {
+    it('saves nothing for an account that was deleted during the game', () => {
       const db = initMemoryDatabase();
       const user = createUser(db, 'Player1', 'password123');
       const session = createSession(db, user.id);
@@ -522,9 +527,8 @@ describe('registerSocketHandlers', () => {
       onGameOver?.(3, {});
 
       expect(getProgression(db, user.id)).toBeNull();
-      const credited = db.prepare('SELECT COUNT(*) AS n FROM highscores WHERE user_id = ?').get(user.id);
-      const saved = db.prepare('SELECT COUNT(*) AS n FROM highscores').get();
-      expect({ credited, saved }).toEqual({ credited: { n: 0 }, saved: { n: 1 } });
+      expect(db.prepare('SELECT COUNT(*) AS n FROM highscores').get()).toEqual({ n: 0 });
+      expect(db.prepare('SELECT COUNT(*) AS n FROM game_stats').get()).toEqual({ n: 0 });
     });
 
     it('frees the entity slice when a game ends by game over', async () => {

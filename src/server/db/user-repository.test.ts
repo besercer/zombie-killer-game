@@ -1,11 +1,12 @@
 import type Database from 'better-sqlite3';
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 
 import { initMemoryDatabase } from './database';
 import { insertHighscore } from './highscore-repository';
 import { createSession } from './session-repository';
 import { upsertGameStats } from './stats-repository';
 import {
+  anonymizeUser,
   createUser,
   deleteUser,
   findUserByUsername,
@@ -213,5 +214,33 @@ describe('User roles', () => {
   it('updateUserRole returns false for non-existent user', () => {
     const ok = updateUserRole(db, 99999, 'admin');
     expect(ok).toBe(false);
+  });
+
+  describe('account removal with feedback', () => {
+    let db: Database.Database;
+    let userId: number;
+
+    beforeEach(() => {
+      db = initMemoryDatabase();
+      userId = createUser(db, 'Realname', 'password123').id;
+      db.prepare("INSERT INTO feedback (user_id, nickname, category, message) VALUES (?, 'Realname', 'bug', 'text')").run(userId);
+      db.prepare("INSERT INTO highscores (nickname, wave, kills, user_id) VALUES ('Realname', 1, 1, ?)").run(userId);
+    });
+
+    afterEach(() => {
+      db.close();
+    });
+
+    it('anonymizeUser leaves no trace of the name', () => {
+      anonymizeUser(db, userId);
+      expect(db.prepare('SELECT nickname FROM feedback').get()).toEqual({ nickname: `deleted:${String(userId)}` });
+      expect(db.prepare('SELECT COUNT(*) AS n FROM highscores').get()).toEqual({ n: 0 });
+      expect(findUserByUsername(db, 'Realname')).toBeNull();
+    });
+
+    it('deleteUser also works for users who sent feedback', () => {
+      expect(deleteUser(db, userId)).toBe(true);
+      expect(db.prepare('SELECT COUNT(*) AS n FROM feedback').get()).toEqual({ n: 0 });
+    });
   });
 });

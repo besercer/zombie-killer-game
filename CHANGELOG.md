@@ -16,6 +16,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 - Vom Admin gelöschte Konten verlieren sofort ihre Anmeldung und ihre Rolle. Bisher blieb eine laufende Sitzung samt Admin-Rechten bestehen
+- Beim Löschen durch den Admin werden jetzt auch Highscores, Statistiken und Fortschritt entfernt, wie in der Datenschutzerklärung zugesagt. Früher gelöschte Konten werden beim nächsten Serverstart nachbereinigt
+- Wer Feedback geschickt hatte, konnte sein Konto nicht löschen. Das geht jetzt
+- Der Name des eingerichteten Admin-Kontos lässt sich nicht mehr von anderen registrieren
 
 
 ## [0.71.0] — 2026-07-30
