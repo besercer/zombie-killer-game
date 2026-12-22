@@ -5,6 +5,7 @@ import { TICK_DURATION, TILE_SIZE } from '@shared/constants';
 import { BarricadeStore } from '@shared/game/components/barricade';
 import { BossStateStore } from '@shared/game/components/boss-state';
 import { BuffsStore } from '@shared/game/components/buffs';
+import { CharacterClassStore } from '@shared/game/components/character-class';
 import { CurrencyStore } from '@shared/game/components/currency';
 import { DeployableStore } from '@shared/game/components/deployable';
 import { DoorStore } from '@shared/game/components/door';
@@ -143,6 +144,7 @@ export class ServerGameInstance {
   private onSnapshot: ((snapshot: GameStateSnapshot) => void) | null = null;
   private onGameOver: ((wave: number, kills: Record<string, number>) => void) | null = null;
   private onMapRotate: ((payload: MapRotatePayload) => void) | null = null;
+  private destroyed = false;
 
   /**
    * @param seed - when given, seeds the gameplay RNG so spawns, modifiers, loot
@@ -443,6 +445,9 @@ export class ServerGameInstance {
   }
 
   destroy(): void {
+    // A second call would release a slice that may already belong to another game.
+    if (this.destroyed) return;
+    this.destroyed = true;
     this.stop();
     this.eventBus.clear();
     this.effects.reset();
@@ -450,6 +455,7 @@ export class ServerGameInstance {
     this.onSnapshot = null;
     this.onGameOver = null;
     this.onMapRotate = null;
+    this.world.destroyAllEntities();
     // Without this a long-running server leaks one slice per finished room and
     // eventually refuses to start a game at all.
     releaseEntitySlice(this.entitySliceBase);
@@ -696,6 +702,7 @@ export class ServerGameInstance {
     this.world.registerStore(PlayerTagStore);
     this.world.registerStore(BuffsStore);
     this.world.registerStore(PlayerInfoStore);
+    this.world.registerStore(CharacterClassStore);
     this.world.registerStore(HealthStore);
     this.world.registerStore(WeaponStore);
     this.world.registerStore(WeaponInventoryStore);

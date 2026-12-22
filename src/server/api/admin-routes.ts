@@ -16,6 +16,7 @@ import {
 import { listFeedback, updateFeedbackStatus } from '../db/feedback-repository.js';
 import type { FeedbackStatus } from '../db/feedback-repository.js';
 import { getTopPlayers } from '../db/stats-repository.js';
+import { anonymizeUser } from '../db/user-repository.js';
 import { createLogger } from '../logger.js';
 import { logBuffer } from '../utils/log-ring-buffer.js';
 
@@ -83,10 +84,7 @@ export function createAdminApiRouter(db: Database.Database): Router {
       return;
     }
     try {
-      db.prepare(`UPDATE users SET username = ?, password_hash = '' WHERE id = ?`).run(
-        `deleted_${String(id)}`,
-        id,
-      );
+      anonymizeUser(db, id);
       logger.info('User anonymized (GDPR)', { userId: id });
       res.json({ data: { deleted: true } });
     } catch (error) {

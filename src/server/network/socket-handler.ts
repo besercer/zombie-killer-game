@@ -442,6 +442,9 @@ export function registerSocketHandlers(io: TypedServer, roomManager: RoomManager
         afkTrackers.delete(room.id);
         activeGames.delete(room.id);
         room.state = 'waiting';
+        // Deferred: this callback runs in the middle of the game's tick, and the
+        // remaining systems still work on its entities.
+        setImmediate(() => { gameInstance.destroy(); });
 
         // Reset ready states so host can't instant-start the next game
         for (const player of room.players.values()) {

@@ -5,6 +5,7 @@ import type { NextFunction, Request, Response } from 'express';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { initMemoryDatabase } from '../db/database';
+import { createSession, findSession } from '../db/session-repository';
 
 import { createAdminApiRouter } from './admin-routes';
 
@@ -246,6 +247,24 @@ describe('Admin API routes', () => {
       };
       expect(updated.username).toContain('deleted_');
       expect(updated.password_hash).toBe('');
+    });
+
+    it('ends the sessions and revokes the role of a deleted admin', async () => {
+      db.prepare(
+        `INSERT INTO users (username, display_name, password_hash, role) VALUES ('ex-admin', 'Real Name', 'hash', 'admin')`,
+      ).run();
+      const user = db.prepare('SELECT id FROM users WHERE username = ?').get('ex-admin') as { id: number };
+      const session = createSession(db, user.id);
+      expect(findSession(db, session.token)?.user.role).toBe('admin');
+
+      const res = await requestDelete(makeApp(db), `/api/v1/admin/users/${String(user.id)}`);
+      expect(res.status).toBe(200);
+
+      expect(findSession(db, session.token)).toBeNull();
+      expect(db.prepare('SELECT role, display_name FROM users WHERE id = ?').get(user.id)).toEqual({
+        role: 'player',
+        display_name: null,
+      });
     });
 
     it('returns 400 for invalid user ID', async () => {

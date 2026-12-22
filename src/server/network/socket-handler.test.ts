@@ -4,7 +4,10 @@
  * Strategy: Mock Socket.IO server/socket to capture event handlers,
  * then invoke them directly with test data.
  */
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { allocateEntitySlice, releaseEntitySlice } from '../../shared/game/ecs/entity-slices';
+import { ServerGameInstance } from '../game/server-game-instance';
 
 import { RoomManager } from './room-manager';
 import { registerSocketHandlers } from './socket-handler';
@@ -468,6 +471,27 @@ describe('registerSocketHandlers', () => {
 
       const errors = findEmitted(host, 'error');
       expect(errors.some((e) => (e as { code: string }).code === 'NOT_READY')).toBe(true);
+    });
+
+    it('frees the entity slice when a game ends by game over', async () => {
+      const setCallback = vi.spyOn(ServerGameInstance.prototype, 'setGameOverCallback');
+      const host = connectClient(io, 'host-socket');
+      triggerEvent(host, 'lobby:create', { nickname: 'Host' });
+      triggerEvent(host, 'lobby:start', {});
+
+      const instance = setCallback.mock.contexts[0] as ServerGameInstance;
+      const onGameOver = setCallback.mock.calls[0]?.[0];
+      if (!onGameOver) throw new Error('game did not start');
+      const usedSlice = instance['entitySliceBase'];
+
+      onGameOver(3, {});
+      await new Promise((resolve) => { setImmediate(resolve); });
+
+      const next = allocateEntitySlice();
+      releaseEntitySlice(next);
+      setCallback.mockRestore();
+      expect(next).toBe(usedSlice);
+      expect(instance.isRunning()).toBe(false);
     });
   });
 });

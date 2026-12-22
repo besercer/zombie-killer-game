@@ -109,6 +109,19 @@ export function getUserById(db: Database.Database, id: number): User | null {
 }
 
 /**
+ * Anonymize a user but keep the row, so highscores and feedback stay consistent.
+ * Sessions and role must go too: a live session would otherwise keep its access.
+ */
+export function anonymizeUser(db: Database.Database, userId: number): void {
+  db.transaction(() => {
+    db.prepare(
+      `UPDATE users SET username = ?, display_name = NULL, password_hash = '', role = 'player' WHERE id = ?`,
+    ).run(`deleted_${String(userId)}`, userId);
+    db.prepare('DELETE FROM sessions WHERE user_id = ?').run(userId);
+  })();
+}
+
+/**
  * Delete a user and all associated data (sessions, highscores, game_stats).
  * Uses a transaction to ensure atomicity.
  * Returns true if the user was found and deleted.
